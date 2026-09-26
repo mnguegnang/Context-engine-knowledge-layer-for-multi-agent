@@ -1,0 +1,7 @@
+# Scan the project, not third-party packages or local build artefacts.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "virtualenv, caches and mutation workspace are not project code"
+paths = ['''^\.venv/''', '''(^|/)\.(mypy|ruff|pytest)_cache/''', '''^mutants/''', '''^\.hypothesis/''']

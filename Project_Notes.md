@@ -1,0 +1,134 @@
+# Project notes
+
+Architecture decisions, deviations, assumptions and known debt.
+Blueprint: `SAP_Ontology_Context_Engine_Implementation_Blueprint.md` (PI, 2026-09-23).
+
+## Decisions taken at Step 1 (user, 2026-09-23)
+- Work mode A: coder implements each component; user writes 1-2 key functions per component from the learning guide.
+- Environment: `uv`, `.venv`, Python 3.11. Code licence MIT; `ontology/` and `data/` CC BY-NC-SA 4.0.
+- Learning material lives in `learning/` (git-ignored), never in the codebase.
+- Arm A baseline is measured after the STAGE 2.6 gates (STAGE 3), not at workflow Step 2.5.
+
+## Resolved environment (2026-09-23, `uv pip compile pyproject.toml --extra dev -o requirements.lock`)
+| Package | Version | Note |
+|---|---|---|
+| rdflib | 7.6.0 | |
+| pyoxigraph | 0.5.11 | pre-1.0: API may change between minors |
+| pyshacl | 0.40.1 | |
+| langgraph | 1.2.12 | |
+| anthropic | 1.8.0 | |
+| duckdb | 1.5.5 | |
+| hdbcli | 2.30.27 | |
+| hana-ml | 2.30.26091800 | resolved against pandas 3.0.6; runtime compatibility unchecked until STAGE 3.3 |
+| sentence-transformers | 6.1.0 | |
+| torch | 2.14.0 | CUDA wheels installed; GPU driver currently unavailable, CPU used |
+| pandas | 3.0.6 | major version 3 (copy-on-write default) |
+
+Blueprint states no versions, so no major-version conflict with the blueprint exists.
+
+## Assumptions to verify at data load
+- Target field column names in `config.yaml` (`SALESGROUP`, `CUSTOMERPAYMENTTERMS`, `SHIPPINGCONDITION`,
+  `HEADERINCOTERMSCLASSIFICATION`, `ITEMINCOTERMSCLASSIFICATION`) are taken from memory of the SALT schema. Verify against
+  the downloaded tables before any code depends on them.
+
+## Data acquisition findings (2026-09-24)
+- **Source.** HF `SAP/SALT` is gated and this account is not yet authorised. The SALT-KG repo
+  (`SAP-samples/salt-kg`, commit `ff9fb30754abdc987e924fe05dd59fc7f56476b9`) ships the SALT parquet files under `data/salt/`.
+  All 8 HF parquet files (revision `e7ea0258c0d78fb337e6a1af11fa96e8baf06fe8`) match the SALT-KG copies by SHA-256.
+  Initial exploration used an ad-hoc `git clone` (removed). **Final design (2026-09-24):** `scripts/download_data.py`
+  fetches SALT from HF at the pinned revision (user accepted the gated terms 2026-09-24) and only 3 files from SALT-KG
+  (`salt-kg.json`, `LICENSE`, `TDM_RESERVATION.txt`) from raw.githubusercontent.com at the pinned commit. Every file is
+  SHA-256-verified against `config.yaml`.
+- **OBKG format.** `data/salt-kg/salt-kg.json`: dict keyed by CDS view; each view has `fields[]` with
+  `fieldName, fieldDescription, fieldType, fieldDetails, dataElementDescription, target_column`. Resolves the blueprint's
+  STAGE 2.4.2 format risk.
+- **Column names verified.** SALESGROUP, CUSTOMERPAYMENTTERMS, SHIPPINGCONDITION, HEADERINCOTERMSCLASSIFICATION,
+  ITEMINCOTERMSCLASSIFICATION exist in `JoinedTables_*`. Header table uses INCOTERMSCLASSIFICATION (renamed HEADER... on join).
+- **Splits.** Released files: train 2018-01-02..2020-06-30 (train + validation), test 2020-07-01..2020-12-31. Validation
+  must be carved from train by date (2020-02-01..2020-06-30), as the blueprint table states.
+- **Row counts: paper vs downloaded data.** Resolved 2026-09-25. Evidence below; online sources re-checked by the coder.
+
+## Row counts: paper vs downloaded dataset (2026-09-25)
+
+The downloaded dataset (HF `SAP/SALT` at `e7ea0258c0d78fb337e6a1af11fa96e8baf06fe8`) is the authoritative source for this
+project (user decision, 2026-09-25). Paper = Klein et al. (2025), arXiv:2501.03413v1, the only version on arXiv.
+Labels: **SOURCE** = a source states it verbatim; **COMPUTED** = derived by us, reproducible; **INFERENCE** = unsourced.
+
+| Table | Paper (Sec. 2, p. 3) | Downloaded data (COMPUTED) |
+|---|---|---|
+| I_SalesDocument | 500,908 | 500,908 |
+| I_SalesDocumentItem | 2,319,944 | 2,319,540 (train 1,916,685 + test 402,855) |
+| I_Customer | 139,611 | 139,611 |
+| I_AddrOrgNamePostalAddress | 1,788,887 | 1,788,887 |
+| Merged flat table (JoinedTables) | 2,319,944 | 2,319,540 |
+
+**SOURCE**
+1. Paper Sec. 2 "Structure", p. 3 (https://arxiv.org/html/2501.03413v1#S2.p4): "a total of 500,908 sales orders
+   (I_SalesDocument), which include 2,319,944 sales order items (I_SalesDocumentItem)" and "merged to form a single flat
+   dataset containing 2,319,944 rows".
+2. Paper App. A, Table 8, p. 8 (https://arxiv.org/html/2501.03413v1#A1.T8): SalesDocument unique values 500,908 in
+   I_SalesDocument and 501,131 in I_SalesDocumentItem.
+3. Paper App. A.4, p. 7 (https://arxiv.org/html/2501.03413v1#A1.SS4.p2): tables "joined together to create a flat
+   structure, as described in List. 1". A.4 states no row count.
+4. Paper Listing 1, lines 32-34, p. 9 (https://arxiv.org/html/2501.03413v1#lstnumberx32): "INNER JOIN I_SalesDocument ...
+   ON SalesDocument.SalesDocument = SalesDocumentItem.SalesDocument". Lines 2-31 select no IncotermsClassification field.
+5. HF commit `9f48fdd16e51d9058009139ffed6b09b34889543`, 2024-12-15 16:37 UTC, "Upload 4 files": unsplit
+   `I_SalesDocumentItem.parquet`, 36,402,943 B (https://huggingface.co/datasets/SAP/SALT/commit/9f48fdd16e51d9058009139ffed6b09b34889543).
+6. HF commit `ff0e0d5f4590399485ab3ac05b3144bc8a82f5c4`, 2024-12-19 08:53 UTC, "Upload 8 files": item file replaced
+   (36,335,211 B) and train/test splits added (https://huggingface.co/datasets/SAP/SALT/commit/ff0e0d5f4590399485ab3ac05b3144bc8a82f5c4).
+   Same change on GitHub, commit `714b78e5` "Updated data and added train/test splits"
+   (https://github.com/SAP-samples/salt/commit/714b78e5d53b8bf48bb3c021d67a98dc9942eaaf).
+7. Dataset card, README line 68 at `e7ea025`
+   (https://huggingface.co/datasets/SAP/SALT/blob/e7ea0258c0d78fb337e6a1af11fa96e8baf06fe8/README.md):
+   "01/11/2025: Updated paper (some results changed due to minor dataset changes, screenshots added to appendix)".
+8. arXiv abs page (https://arxiv.org/abs/2501.03413): "[v1] Mon, 6 Jan 2025"; `.../2501.03413v2` returns HTTP 404.
+
+**COMPUTED** (DuckDB 1.5.5; parquet footers read with `pyarrow.parquet.ParquetFile(...).metadata.num_rows` through
+`huggingface_hub.HfFileSystem`, path `datasets/SAP/SALT@<commit>/<file>`)
+- Item file at `9f48fdd1`: 2,319,944 rows, 501,131 distinct SALESDOCUMENT. At `e7ea025`: 2,319,540 rows, 500,908.
+- Anti-join on (SALESDOCUMENT, SALESDOCUMENTITEM), old vs pinned: 404 rows removed, 0 added, 0 values changed.
+- The 404 rows belong to 223 orders with no row in I_SalesDocument, in either version. 501,131 - 500,908 = 223.
+- Header key sets identical between the 2 versions; I_Customer and I_AddrOrgNamePostalAddress files unchanged (same LFS oid).
+- No parquet file changed after 2024-12-19 (every later commit is "Update README.md").
+
+**INFERENCE (not established by any source)**
+- That the "minor dataset changes" of source 7 are the 2024-12-19 removal.
+- Why the 223 orders had no header row.
+- Which data version the paper's Table 2 results were computed on. Matters when comparing our Arm A baseline to the paper.
+
+**Not retrievable:** the NeurIPS 2024 TRL workshop PDF (https://openreview.net/forum?id=UZbELpkWIr, HTTP 403).
+
+**Consequence:** `config.yaml` expects the downloaded counts (`dataset.tables.*.expected_rows`).
+
+## Deviations
+### D1, STAGE 2.3: expected row count is the downloaded count (user approved 2026-09-25)
+- **Original spec:** "Reproduce the published join exactly ... giving **2,319,944 rows**", assert it in a test.
+- **Done instead:** the join is reproduced (see "STAGE 2.3 join" below) and asserted at **2,319,540** rows, the count of
+  the downloaded files. Evidence for the difference: section "Row counts" above.
+- **Why:** the user takes the dataset SAP released at the pinned revision as the authoritative source.
+- **History:** on 2026-09-25 a first version loaded the released tables without building the join, after the coder
+  misread the user's "do not do any joined table" (the user meant the row-count question, not the blueprint join).
+  Corrected the same day on the user's clarification.
+
+## STAGE 2.3 join (2026-09-25)
+- **Sources.** Join logic: Klein et al. (2025), App. A.4, Listing 1, lines 32-50, p. 9 (items INNER JOIN header on
+  SalesDocument; LEFT JOIN I_Customer per partner role on Customer; LEFT JOIN I_AddrOrgNamePostalAddress per role on
+  AddressID). Reference output: SAP's released `JoinedTables_{train,test}.parquet` at the pinned revision.
+- **Why 2 sources.** Listing 1 as printed selects no IncotermsClassification field (lines 2-31), and 2 of the 5 target
+  fields are incoterms. The released JoinedTables has both incoterms and `ADDRESSID_*`, but no Country/Region.
+- **Implementation.** `queries/flatten_items.sql` builds DuckDB table `flat_items`: columns 1-28 = the released
+  JoinedTables columns in their order; columns 29-36 = Listing 1's Country/Region columns (Listing 1 names, upper case);
+  plus `split`. The 4 source tables and `joined_items` (the released join, as reference) are loaded as-is.
+- **Checks (`check_join`).** Row count of `flat_items` = row count of `sales_document_item` (no dropped item, no fan-out
+  from the 2 duplicate CUSTOMER keys 5508069095 and 1025999907, which 0 items reference). On the 28 released columns,
+  `EXCEPT ALL` in both directions between `flat_items` and `joined_items` returns 0 rows (COMPUTED on the real data).
+- **Split.** On `CREATIONDATE` (header), config ranges; validation carved from the released train file by date.
+  Result: train 1,622,789 / validation 293,896 / test 402,855 (COMPUTED). SAP's released test file = our test range,
+  row for row (check on `sales_document` and `joined_items`).
+- **Dropped column.** `__index_level_0__` (pandas index written into the parquet files, not a data field).
+
+## Gate results
+(STAGE 2.6 — written by the user only.)
+
+## Conflicts pending reconciliation
+None.

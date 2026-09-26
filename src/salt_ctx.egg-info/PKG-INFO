@@ -1,0 +1,33 @@
+Metadata-Version: 2.4
+Name: salt-ctx
+Version: 0.1.0
+Summary: Ontology-grounded context engine over SAP SALT / SALT-KG for sales-order field completion
+License: MIT
+Requires-Python: <3.12,>=3.11
+Requires-Dist: duckdb
+Requires-Dist: rdflib
+Requires-Dist: pyoxigraph
+Requires-Dist: pyshacl
+Requires-Dist: sentence-transformers
+Requires-Dist: langgraph
+Requires-Dist: anthropic
+Requires-Dist: pandas
+Requires-Dist: pyarrow
+Requires-Dist: hdbcli
+Requires-Dist: hana-ml
+Requires-Dist: rliable
+Requires-Dist: pydantic>=2
+Requires-Dist: pydantic-settings>=2
+Requires-Dist: pyyaml
+Requires-Dist: huggingface-hub
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"
+Requires-Dist: hypothesis; extra == "dev"
+Requires-Dist: pytest-recording; extra == "dev"
+Requires-Dist: ruff; extra == "dev"
+Requires-Dist: mypy; extra == "dev"
+Requires-Dist: types-PyYAML; extra == "dev"
+Requires-Dist: bandit; extra == "dev"
+Requires-Dist: black; extra == "dev"
+Requires-Dist: pip-audit; extra == "dev"
+Requires-Dist: mutmut; extra == "dev"

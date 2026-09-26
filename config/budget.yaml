@@ -1,0 +1,6 @@
+# Enforced in code: a breach raises, it never truncates silently (blueprint STAGE 4.3).
+max_spend_usd_per_run: 25.00
+max_spend_usd_total: 150.00
+max_iterations_per_row: 6
+max_llm_calls_per_row: 2
+max_tokens_per_call: 4096

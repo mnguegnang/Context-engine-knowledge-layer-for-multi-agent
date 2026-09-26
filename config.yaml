@@ -1,0 +1,72 @@
+# Project configuration. Secrets never go here; they live in .env (see .env.example).
+paths:
+  raw_dir: data/raw
+  duckdb_path: data/salt.duckdb
+  ontology_dir: ontology
+  reports_dir: reports
+  queries_dir: queries
+
+dataset:
+  sources:
+    salt:                                  # Klein et al. (2025); gated, needs HF_TOKEN or `hf auth login`
+      repo: SAP/SALT
+      revision: e7ea0258c0d78fb337e6a1af11fa96e8baf06fe8
+      subdir: salt
+      files:                               # filename -> SHA-256 published by Hugging Face (LFS)
+        I_AddrOrgNamePostalAddress.parquet: bac8b030694f189997836a8901bd3c7fef766bde2d83f33b73204e21a5453170
+        I_Customer.parquet: da6a51fe9da3f2f419f6c9e69a3b02f876cbc72f55474bb261aefb18764516fb
+        I_SalesDocumentItem_test.parquet: cf90876a0035ac47fa625bfc55232f73964ceeefb3d2e6296e578292c4d09137
+        I_SalesDocumentItem_train.parquet: 46384a04ac6c676830b23d4378af2cf2f83297d7b5b1006946441eb0a7da4b13
+        I_SalesDocument_test.parquet: 2664af95549651de374ee861a1ac60547a0aa7eececc136a1724fe5c5951da4f
+        I_SalesDocument_train.parquet: f8dd21d8a18e57567ea03879d7d43465b9adce6dd1af0816e9976a209fafd3dd
+        JoinedTables_test.parquet: 8305bb05e26a6a32c8bbc93602c077b32a7ff3a395289236cf6455d135376735
+        JoinedTables_train.parquet: fef9791965f886793754b7ce21d6538566623b2d2d7bb24ee1ea40feb7e9032c
+    saltkg:                                # Mulang' et al. (2026); public GitHub, pinned commit
+      repo: SAP-samples/salt-kg
+      revision: ff9fb30754abdc987e924fe05dd59fc7f56476b9
+      subdir: salt-kg
+      files:
+        data/salt-kg/salt-kg.json: 555163e35f351b5febce241366f46220cfcd9c7bb6b102f914cdd417342503a2
+        LICENSE: 600ca4e25fe11762b75a97e714707fab48bb778374e92d24c6ca068791661c11
+        TDM_RESERVATION.txt: e2922953901e2fe013bbfb9768cf056009e802e6c4e4e9e080432c54deeacc66
+  download_timeout_s: 60
+  # DuckDB table -> released SALT files, loaded as-is. expected_rows are counted on the
+  # pinned revision above; they differ from the paper for items only (see Project_Notes.md).
+  tables:
+    sales_document:
+      files: [I_SalesDocument_train.parquet, I_SalesDocument_test.parquet]
+      expected_rows: 500908
+      test_file: I_SalesDocument_test.parquet
+    sales_document_item:
+      files: [I_SalesDocumentItem_train.parquet, I_SalesDocumentItem_test.parquet]
+      expected_rows: 2319540
+    customer:
+      files: [I_Customer.parquet]
+      expected_rows: 139611
+    address:
+      files: [I_AddrOrgNamePostalAddress.parquet]
+      expected_rows: 1788887
+    joined_items:
+      files: [JoinedTables_train.parquet, JoinedTables_test.parquet]
+      expected_rows: 2319540
+      test_file: JoinedTables_test.parquet
+  date_column: CREATIONDATE        # splits are assigned on the sales order creation date
+  join:                            # STAGE 2.3: Klein et al. (2025), App. A.4, Listing 1
+    query_file: flatten_items.sql  # in paths.queries_dir
+    table: flat_items              # our item-level flat table
+    item_table: sales_document_item  # the join must keep exactly 1 row per item
+    reference_table: joined_items    # SAP's released join; must match on every one of its columns
+  splits:                          # Klein et al. (2025), Section 2 temporal split
+    train:      {start: 2018-01-01, end: 2020-01-31}
+    validation: {start: 2020-02-01, end: 2020-06-30}
+    test:       {start: 2020-07-01, end: 2020-12-31}
+
+evaluation:
+  target_fields:
+    - SALESGROUP
+    - CUSTOMERPAYMENTTERMS
+    - SHIPPINGCONDITION
+    - HEADERINCOTERMSCLASSIFICATION
+    - ITEMINCOTERMSCLASSIFICATION
+  excluded_fields: [SALESOFFICE, PLANT]  # degenerate / saturated, see README
+  seed: 42
