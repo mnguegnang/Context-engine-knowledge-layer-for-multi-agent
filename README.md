@@ -1,7 +1,7 @@
 # salt-ctx: an ontology-grounded context engine over SAP SALT
 
 Supplies business meaning from an OWL/RDF ontology to an agent that completes missing sales-order fields.
-Portfolio project, non-commercial. Status: STAGE 2.3 (relational layer in DuckDB).
+Portfolio project, non-commercial. Status: STAGE 2.4.1 (direct mapping to RDF/OWL).
 
 ## Setup
 ```bash
@@ -12,6 +12,7 @@ cp .env.example .env        # fill in keys when a stage needs them
 # SALT is gated: accept its terms at https://huggingface.co/datasets/SAP/SALT, then `hf auth login` or set HF_TOKEN
 .venv/bin/python scripts/download_data.py   # pinned revisions, SHA-256 verified
 .venv/bin/python scripts/build_database.py  # SALT tables + Listing 1 join -> data/salt.duckdb, all checks
+.venv/bin/python scripts/build_direct_mapping.py  # tables -> RDF/OWL; about 9 min, 10 GB disk
 .venv/bin/pytest -m "not live"
 ```
 

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import datetime as dt
 from pathlib import Path, PurePosixPath
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 
 import yaml
 from pydantic import (
@@ -176,11 +176,70 @@ class BudgetConfig(_Frozen):
         return self
 
 
+RelationName = Annotated[str, StringConstraints(pattern=r"^[A-Za-z][A-Za-z0-9_]*$")]
+XsdType = Literal["date", "time"]
+
+
+class ForeignKeyConfig(_Frozen):
+    """A foreign key: these columns reference the primary key of another relation, in order."""
+
+    columns: tuple[ColumnName, ...] = Field(min_length=1)
+    references: RelationName
+
+
+class RelationConfig(_Frozen):
+    """One relation of the direct mapping: its DuckDB table and its declared keys."""
+
+    table: TableName
+    primary_key: tuple[ColumnName, ...] = Field(min_length=1)
+    foreign_keys: tuple[ForeignKeyConfig, ...] = ()
+
+
+class OntologyConfig(_Frozen):
+    """Direct mapping settings (STAGE 2.4.1)."""
+
+    base_iri: str = Field(pattern=r"^https?://\S+/$")  # must end with "/" so relative IRIs resolve
+    tbox_file: Path
+    abox_file: Path
+    store_dir: Path
+    batch_rows: int = Field(gt=0)
+    empty_string_is_missing: bool
+    relations: dict[RelationName, RelationConfig] = Field(min_length=1)
+    column_datatypes: dict[ColumnName, XsdType] = {}
+
+    @model_validator(mode="after")
+    def _foreign_keys_match_primary_keys(self) -> OntologyConfig:
+        # A reference triple points at the referenced row's node, which is built from its primary
+        # key; so each foreign key must name a known relation and have as many columns as its key.
+        for name, rel in self.relations.items():
+            for fk in rel.foreign_keys:
+                target = self.relations.get(fk.references)
+                if target is None:
+                    raise ValueError(
+                        f"{name}: foreign key references unknown relation {fk.references}"
+                    )
+                if len(fk.columns) != len(target.primary_key):
+                    raise ValueError(
+                        f"{name}: foreign key {fk.columns} does not match key of {fk.references}"
+                    )
+        return self
+
+
 class AppConfig(_Frozen):
     paths: PathsConfig
     dataset: DatasetConfig
+    ontology: OntologyConfig
     evaluation: EvaluationConfig
     budget: BudgetConfig
+
+    @model_validator(mode="after")
+    def _relations_use_loaded_tables(self) -> AppConfig:
+        missing = sorted(
+            r.table for r in self.ontology.relations.values() if r.table not in self.dataset.tables
+        )
+        if missing:
+            raise ValueError(f"ontology relations use tables that are not loaded: {missing}")
+        return self
 
 
 class Secrets(BaseSettings):

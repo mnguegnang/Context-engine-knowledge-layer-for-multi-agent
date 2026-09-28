@@ -127,6 +127,50 @@ Labels: **SOURCE** = a source states it verbatim; **COMPUTED** = derived by us, 
   row for row (check on `sales_document` and `joined_items`).
 - **Dropped column.** `__index_level_0__` (pandas index written into the parquet files, not a data field).
 
+### D2, STAGE 2.4.1: empty text '' treated as a missing value (user approved 2026-09-26)
+- **Original spec:** W3C Direct Mapping, Section 2.1: "The direct mapping does not generate triples for NULL values."
+- **Done instead:** `''` is treated like NULL (config `ontology.empty_string_is_missing: true`): no literal triple, and no
+  reference triple when a foreign-key column is `''`.
+- **Why:** SALT contains 0 NULLs; missing values are `''`. The shares match "Missing values (%)" in Klein et al. (2025),
+  App. A, Table 8, p. 8 (COMPUTED match: SalesGroup 0.82, CustomerPaymentTerms 1.09, header Incoterms 0.66, item
+  Incoterms 0.24, Region 80.11, Country 14.29, AddressRepresentationCode 100). Effect: 3,499,972 fewer triples.
+
+### D3, STAGE 2.4.1: output split into schema file, instance file and store (user chose full data, 2026-09-26)
+- **Original spec:** "Emit Turtle to `ontology/salt_direct.ttl`."
+- **Done instead:** `ontology/salt_direct.ttl` holds the OWL schema only (small, version-controlled);
+  `data/rdf/salt_direct_abox.ttl` holds all rows (git-ignored, several GB); both are bulk-loaded into the on-disk
+  pyoxigraph store `data/oxigraph/`.
+- **Why:** the user chose to map the full dataset (option B). 52.9M triples do not fit rdflib or pySHACL in memory
+  (about 9 GB free); pyoxigraph streams them ("without keeping it all into memory", pyoxigraph 0.5.11 docs, `Store.bulk_load`).
+
+## STAGE 2.4.1 direct mapping (2026-09-26)
+- **Sources (verified).** Instances: W3C "A Direct Mapping of Relational Data to RDF" (Arenas et al. 2012), Section 3
+  (table IRI, row node `Table/K1=v1;K2=v2`, literal property `Table#col`, reference property `Table#ref-col`; NULL gives no
+  triple). Schema: Sequeda, Arenas and Miranker (2012), arXiv 1202.3667v3, Section 4.2 ("a class is any relation that is
+  not a binary relation"; "a foreign key represents an object property from the entity containing the foreign key
+  (domain) to the referenced entity (range)"; every attribute a datatype property with domain). W3C IRIs are used in both
+  layers. Extension: `rdfs:range` of datatype properties from R2RML Section 10.2 (text -> xsd:string, DATE -> xsd:date,
+  TIME -> xsd:time); Sequeda et al. leave datatypes out (their Section 8).
+- **Keys.** Klein et al. (2025), Figure 1, p. 2: "Primary keys are highlighted in bold letters and with a key symbol.
+  Foreign keys interconnecting tables." Declared in `config.yaml` under `ontology.relations`.
+- **Types.** Figure 1 marks CreationDate "date" and CreationTime "time". COMPUTED: all CREATIONDATE timestamps are at
+  midnight; all CREATIONTIME values are UTC. Written as `xsd:date` and `xsd:time` with canonical `Z`.
+- **Known key violation.** I_Customer: 2 CUSTOMER values occur twice (5508069095, 1025999907). Under the direct mapping
+  both rows share 1 node, which then has 2 ADDRESSID values. Sequeda et al. (2012), Section 5.3, Example 2: with a violated
+  primary key "the resulting RDF graph is consistent", i.e. the mapping does not expose it. Not flagged in the graph;
+  to be reported by the STAGE 2.4.4 SHACL shapes.
+- **Checks.** SQL-computed triple counts (independent of the generator) = triples written; store size = schema + distinct
+  instance triples; 0 dangling references; round trip of 200 random rows per relation from store vs DuckDB (information
+  preservation, Sequeda et al. 2012, Theorem 1). Conformance tests: W3C Section 2.1 example graph; W3C Section 2.3 and
+  R2RML Section 7.3 IRI examples.
+- **Full build (2026-09-26, COMPUTED).** Schema 119 triples; instances 52,948,707 triples (3.39 GB Turtle, 247 s);
+  store 52,948,822 triples = 119 + 52,948,703 distinct (6.4 GB, 263 s); round trip 200 rows per relation: 0 mismatches;
+  wall time 8 min 42 s; peak memory 2.5 GB. SPARQL check: `cust:ADDRESSID` has 2 values for exactly the 2 duplicated
+  customers.
+- **Base IRI** `http://example.org/salt/`, as in the lecture (example.org is reserved for documentation, RFC 2606).
+- **Note for STAGE 2.4.2.** Properties are per table (`I_SalesDocument#INCOTERMSCLASSIFICATION` vs
+  `I_SalesDocumentItem#INCOTERMSCLASSIFICATION`); the enrichment must attach to these IRIs.
+
 ## Gate results
 (STAGE 2.6 — written by the user only.)
 

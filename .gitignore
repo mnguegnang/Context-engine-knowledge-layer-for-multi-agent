@@ -23,3 +23,7 @@ Papers/
 *.fls
 *.fdb_latexmk
 .claude/
+
+Scientific-writing-guide-anti-AI-text.md
+data/rdf/
+data/oxigraph/

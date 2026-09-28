@@ -14,6 +14,7 @@ from pydantic import ValidationError
 from salt_ctx.config import (
     BudgetConfig,
     DateRange,
+    Secrets,
     SourceConfig,
     load_config,
     read_yaml_mapping,
@@ -215,3 +216,13 @@ def test_join_config_validated(tmp_path: Path, key: str, value: str, match: str)
     config["dataset"]["join"][key] = value  # type: ignore[index]
     with pytest.raises(ValidationError, match=match):
         load_config(*_write(tmp_path, config, budget))
+
+
+def test_secret_token_is_masked_when_printed(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A token must not appear in logs or error messages: SecretStr prints as asterisks."""
+    monkeypatch.setenv("HF_TOKEN", "hf_example_not_a_real_token")
+    secrets = Secrets(_env_file=None)
+    assert "hf_example_not_a_real_token" not in repr(secrets)
+    assert "hf_example_not_a_real_token" not in str(secrets.hf_token)
+    assert secrets.hf_token is not None
+    assert secrets.hf_token.get_secret_value() == "hf_example_not_a_real_token"

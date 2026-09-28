@@ -61,6 +61,46 @@ dataset:
     validation: {start: 2020-02-01, end: 2020-06-30}
     test:       {start: 2020-07-01, end: 2020-12-31}
 
+ontology:
+  # STAGE 2.4.1 direct mapping. Instance IRIs: W3C Direct Mapping (Arenas et al. 2012, Section 3).
+  # Schema (OWL) layer: Sequeda, Arenas and Miranker (2012), Section 4.2. See Project_Notes.md.
+  base_iri: http://example.org/salt/         # same base as the lecture's salt: prefix
+  tbox_file: ontology/salt_direct.ttl         # schema only; small, version-controlled
+  abox_file: data/rdf/salt_direct_abox.ttl    # all rows; generated, git-ignored
+  store_dir: data/oxigraph                    # on-disk pyoxigraph store; generated, git-ignored
+  batch_rows: 100000                          # rows fetched from DuckDB per batch while streaming
+  # SALT writes a missing value as '' (empty text), never NULL: the shares match "Missing values (%)" in
+  # Klein et al. (2025), Table 8, p. 8. true = treat '' like NULL, i.e. no triple (deviation D2).
+  empty_string_is_missing: true
+  # Keys: Klein et al. (2025), Figure 1, p. 2 ("Primary keys are highlighted in bold letters and with a
+  # key symbol. Foreign keys interconnecting tables."). Relation names = released file names.
+  relations:
+    I_SalesDocument:
+      table: sales_document
+      primary_key: [SALESDOCUMENT]
+    I_SalesDocumentItem:
+      table: sales_document_item
+      primary_key: [SALESDOCUMENT, SALESDOCUMENTITEM]
+      foreign_keys:
+        - {columns: [SALESDOCUMENT], references: I_SalesDocument}
+        - {columns: [SOLDTOPARTY], references: I_Customer}
+        - {columns: [SHIPTOPARTY], references: I_Customer}
+        - {columns: [BILLTOPARTY], references: I_Customer}
+        - {columns: [PAYERPARTY], references: I_Customer}
+    I_Customer:
+      table: customer
+      primary_key: [CUSTOMER]
+      foreign_keys:
+        - {columns: [ADDRESSID], references: I_AddrOrgNamePostalAddress}
+    I_AddrOrgNamePostalAddress:
+      table: address
+      primary_key: [ADDRESSID]
+  # Column types other than text, from Figure 1 ("date", "time"); XSD per R2RML Section 10.2.
+  # Every other column is text and maps to a plain (xsd:string) literal.
+  column_datatypes:
+    CREATIONDATE: date
+    CREATIONTIME: time
+
 evaluation:
   target_fields:
     - SALESGROUP

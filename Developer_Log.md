@@ -149,3 +149,93 @@ Chronological record of errors, root causes and fixes. Written by the coder only
 - black, ruff, mypy, bandit, pytest (96 passed, 1 deselected), pip-audit, gitleaks: pass (coder re-run).
 - Gate 8 on the user's query: 3 hand mutants (`>1`->`>=1`, DISTINCT dropped, GROUP BY widened) all killed.
 - **Files modified:** none by the coder
+
+## [2026-09-26 13:45] — Component 4 (direct mapping): 4 defects found while building
+- **Error 1:** stop-hook black/ruff E501 on `direct_mapping.py:386`. **Root cause:** a `sed` edit (adding `?s` to the
+  SPARQL projection) lengthened a line and I did not re-run black. **Fix:** black; gates re-run.
+- **Error 2:** `RuntimeError: The SPARQL query does not contains variable ?s in its SELECT projection`.
+  **Root cause:** pyoxigraph `substitutions` requires the substituted variable in the projection. **Fix:** `SELECT ?s ?p ?o`.
+- **Error 3:** `expected_counts` distinct count off by 1 on the W3C Section 2.1 fixture. **Root cause:** in DuckDB,
+  `count(DISTINCT (key, c))` counts rows where `c` is NULL, since the row value itself is not NULL. **Fix:**
+  `FILTER (WHERE c IS NOT NULL)`. Found by comparing the SQL oracle with the generator on the spec example.
+- **Error 4:** bandit B101 on 2 `assert`s used for type narrowing. **Fix:** explicit `RuntimeError`/`TypeError`.
+- **Finding (not a defect):** SALT stores missing values as `''`, never NULL (percentages match Klein et al. 2025,
+  Table 8). Awaiting user decision on mapping `''` (A: as missing / B: as literal).
+- **Files modified:** `src/salt_ctx/direct_mapping.py` (new), `src/salt_ctx/config.py`, `config.yaml`, `.gitignore`,
+  `scripts/build_direct_mapping.py` (new), `tests/test_direct_mapping.py` (new)
+
+## [2026-09-26 16:12] — Component 4: empty-string rule (D2) and falsification
+- **Change:** `ontology.empty_string_is_missing` (user decision A): `''` gives no literal and no reference triple;
+  SQL counts, dangling check and round trip apply the same rule. Expected triples 56,448,679 -> 52,948,707
+  (-3,499,972 = sum of the per-column `''` counts, COMPUTED).
+- **Falsification:** 14 hand mutants on `direct_mapping.py`; 1 survived: `any` -> `all` in the missing-FK-column test
+  (indistinguishable with single-column FKs). Added `test_composite_foreign_key_with_1_missing_column_gives_no_reference`
+  (W3C Section 3, "where none of the column values is NULL"); now killed. 14/14.
+- **Exercise 4.1 stub:** FK loop body of `schema_triples`; solution in `learning/solutions/`. Stub state: 3 failed
+  (by design), 131 passed.
+- **Files modified:** `src/salt_ctx/direct_mapping.py`, `src/salt_ctx/config.py`, `config.yaml`,
+  `tests/test_direct_mapping.py`
+
+## [2026-09-26 16:55] — gitleaks gate ran > 10 min after the full direct-mapping build
+- **Error:** `gitleaks detect --no-git` did not finish within 600 s.
+- **Root cause:** the filesystem scan read the generated, git-ignored RDF outputs (3.4 GB Turtle, 6.4 GB store).
+  Also: my `pkill -f "gitleaks detect"` matched its own shell and killed the command (exit 144); use `pgrep -x`.
+- **Fix:** `.gitleaks.toml` allowlists `data/rdf/`, `data/oxigraph/`, `data/*.duckdb`, like `.venv/`. Scan: 43 s, no leaks.
+- **Files modified:** `.gitleaks.toml`
+
+## [2026-09-26 17:00] — Stop-hook pytest: 3 failures from the Exercise 4.1 stub (open by design)
+- **Error:** `test_foreign_key_becomes_object_property_with_domain_and_range`, `test_schema_triple_count` (13 vs 19),
+  `test_real_schema_shape` (0 object properties vs 6).
+- **Root cause:** Exercise 4.1 stub in `schema_triples` (FK loop body) awaiting the user. With the reference solution:
+  134 passed.
+- **Fix:** none by the coder (user's exercise). No commit proposed until it passes.
+- **Files modified:** none
+
+## [2026-09-26 17:40] — Stop-hook pytest: same 3 Exercise 4.1 failures (recurrence of 17:00 entry, open by design)
+- Guide-only changes this turn (Ch. 4 SPARQL syntax page + reading routine); no code changed. 131 passed.
+- **Files modified:** none in the codebase
+
+## [2026-09-26 18:40] — Security review for guide Ch. 2: 1 untested defence found
+- **Gap:** token masking (`SecretStr`) had no test; only the gitleaks gate covered secrets.
+- **Fix:** `test_secret_token_is_masked_when_printed` (tests/test_config.py). Falsified: `hf_token: str` -> test fails.
+- **Also verified (no code change):** no `verify=False` anywhere (TLS verification on, bandit B501 would flag it);
+  PyYAML reads unquoted `0010` as octal 8 (config has no such code; hashes/commit ids are pattern-validated).
+- **Guide:** Ch. 2 Python + YAML syntax pages, security table (11 threats -> defence -> proving test -> source),
+  code-reading routine; Ch. 3 SQL syntax page + reading routine (PostgreSQL logical evaluation order).
+- **Files modified:** `tests/test_config.py`
+
+## [2026-09-26 20:10] — Stop-hook pytest: same 3 Exercise 4.1 failures (recurrence of 17:00 entry, open by design)
+- Guide-only changes this turn (syntax references rewritten as manual-style entries); no code changed. 132 passed.
+- **Files modified:** none in the codebase
+
+## [2026-09-27 10:40] — Stop-hook gitleaks killed (exit 137) while scanning generated RDF data
+- **Error:** hook `gitleaks detect --no-git --no-banner --redact` failed with no output; direct run: exit 137 (SIGKILL,
+  out of memory), 6.6 GB RSS even with `--max-target-megabytes 100`. Scanning `data/oxigraph` alone ran > 600 s.
+- **Root cause:** the `.gitleaks.toml` path allowlist suppresses findings but does not stop gitleaks from reading the
+  generated files: 3.4 GB Turtle in `data/rdf/`, 6.4 GB store in `data/oxigraph/` (many medium files). The 43 s pass on
+  2026-09-26 depended on free memory; today 24 of 31 GB are in use.
+- **Fix:** pending user decision: move the generated RDF outputs out of the project tree (config `ontology.abox_file`,
+  `ontology.store_dir`), or adjust the global hook. Not changed unilaterally.
+- **Also open:** the same 3 Exercise 4.1 test failures (by design).
+- **Files modified:** none
+
+## [2026-09-27 11:00] — Stop-hook: gitleaks (memory) and 3 Exercise 4.1 failures, recurrence of 10:40 entry
+- No change this turn (explanation to the user only). gitleaks fix awaits the user's A/B/C decision; the 3 pytest
+  failures await Exercise 4.1.
+- **Files modified:** none
+
+## [2026-09-27 11:15] — Stop-hook: gitleaks passed this time; 3 Exercise 4.1 failures remain (open by design)
+- gitleaks PASSED in this run (more free memory: 9.3 GB available vs about 6 GB at 10:40), which confirms the
+  10:40 failure depends on free RAM. Lasting fix (moving generated RDF out of the tree) still awaits the user.
+- pytest: same 3 failures, waiting for Exercise 4.1. No commit proposed.
+- **Files modified:** none
+
+## [2026-09-27 20:30] — Stop-hook: only the 3 Exercise 4.1 failures remain (open by design)
+- gitleaks passes (user freed RAM: 15 GB free; scan 33 s, peak 8 GB). pytest: 3 failures await Exercise 4.1.
+- **Files modified:** none
+
+## [2026-09-28 02:35] — Component 4 (STAGE 2.4.1) complete: user's Exercise 4.1 verified
+- All gates pass (coder re-run): black, ruff, mypy, bandit, pytest 135 passed / 1 deselected, pip-audit, gitleaks.
+- Gate 8 on the user's loop: 3 hand mutants (range = own class, DatatypeProperty instead of ObjectProperty, domain
+  dropped) all killed. `ontology/salt_direct.ttl` equals the code's output (119 triples): no rebuild needed.
+- **Files modified:** none by the coder
