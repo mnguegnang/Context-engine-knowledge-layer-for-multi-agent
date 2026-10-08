@@ -226,5 +226,10 @@ def test_acquire_all_wires_both_sources(tmp_path: Path, monkeypatch: pytest.Monk
     cfg = load_config()
     with httpx.Client() as client:
         out = acquire.acquire_all(cfg, Secrets(hf_token=SecretStr("tok")), client)
-    assert set(out) == {"salt", "saltkg"}
-    assert seen == {"salt": cfg.paths.raw_dir, "salt-kg": cfg.paths.raw_dir, "token": "tok"}
+    assert set(out) == {"salt", "saltkg", "sapcr"}
+    assert seen == {
+        "salt": cfg.paths.raw_dir,
+        "salt-kg": cfg.paths.raw_dir,
+        "sap-cr": cfg.paths.raw_dir,
+        "token": "tok",
+    }

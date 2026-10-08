@@ -3,5 +3,5 @@
 useDefault = true
 
 [allowlist]
-description = "virtualenv, caches, mutation workspace and generated data (git-ignored) are not project code"
-paths = ['''^\.venv/''', '''(^|/)\.(mypy|ruff|pytest)_cache/''', '''^mutants/''', '''^\.hypothesis/''', '''^data/rdf/''', '''^data/oxigraph/''', '''^data/[^/]+\.duckdb(\.wal)?$''']
+description = "virtualenv, caches, mutation workspace and generated data and pinned third-party downloads (git-ignored) are not project code"
+paths = ['''^\.venv/''', '''(^|/)\.(mypy|ruff|pytest)_cache/''', '''^mutants/''', '''^\.hypothesis/''', '''^data/rdf/''', '''^data/oxigraph/''', '''^data/raw/sap-cr/''', '''^data/[^/]+\.duckdb(\.wal)?$''']

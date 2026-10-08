@@ -1,0 +1,21 @@
+# ABAP CDS built-in type (SALT-KG fieldType "abap.<type>") -> SAP's own description, verbatim.
+# Source: SAP, ABAP Keyword Documentation, "DDIC - Overview of All Built-In Dictionary Types",
+# https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENDDIC_BUILTIN_TYPES.html
+# (retrieved 2026-09-28). The notation abap.<type> appears in SAP's "CDS DDL - typing" page,
+# example "p_num : abap.dec( 10, 3 )". Tier: sap-primary.
+source_url: https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENDDIC_BUILTIN_TYPES.html
+types:
+  abap.char:    {ddic: CHAR,    label: "String"}
+  abap.numc:    {ddic: NUMC,    label: "Numeric text"}
+  abap.dats:    {ddic: DATS,    label: "Date in the format YYYYMMDD"}
+  abap.tims:    {ddic: TIMS,    label: "Time in the format HHMMSS"}
+  abap.curr:    {ddic: CURR,    label: "Currency field in BCD format"}
+  abap.cuky:    {ddic: CUKY,    label: "Currency key for currency fields"}
+  abap.quan:    {ddic: QUAN,    label: "Quantity field in BCD format"}
+  abap.unit:    {ddic: UNIT,    label: "Unit key of a quantity field"}
+  abap.dec:     {ddic: DEC,     label: "Packed number in BCD format"}
+  abap.lang:    {ddic: LANG,    label: "Language key"}
+  abap.utclong: {ddic: UTCLONG, label: "UTC time stamp according to the POSIX standard (exact to 100 ns)"}
+  abap.int2:    {ddic: INT2,    label: "2-byte integer, -32,768 to 32,767"}
+  abap.int8:    {ddic: INT8,    label: "8-byte integer, -9,223,372,036,854,775,808 to +9,223,372,036,854,775,807"}
+  abap.fltp:    {ddic: FLTP,    label: "Binary floating point number"}

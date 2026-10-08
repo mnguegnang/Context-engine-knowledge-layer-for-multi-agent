@@ -1,0 +1,1335 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix salt: <http://example.org/salt/> .
+<urn:salt:derived-from-data> {
+	salt:I_AddrOrgNamePostalAddress\#REGION salt:sourceDocument "data/salt.duckdb split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:trainCardinality 305 ;
+		salt:fieldKind "codeList" .
+}
+<urn:salt:sap-primary> {
+	<http://schema.sap.com/cdsView/I_REGIONVH> salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:applicationComponent "BC-SRV-ADR" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_AddrOrgNamePostalAddress_REGION_2 salt:confidence "convention-based" ;
+		salt:role "value_help" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_REGIONVH> .
+	salt:I_AddrOrgNamePostalAddress\#REGION salt:valueHelp _:vh_I_AddrOrgNamePostalAddress_REGION_2 .
+}
+<urn:salt:sap-primary> {
+	<http://schema.sap.com/cdsView/I_REGIONTEXT> salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:applicationComponent "BC-SRV-ADR" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_AddrOrgNamePostalAddress_REGION_1 salt:confidence "convention-based" ;
+		salt:role "text" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_REGIONTEXT> .
+	salt:I_AddrOrgNamePostalAddress\#REGION salt:valueHelp _:vh_I_AddrOrgNamePostalAddress_REGION_1 .
+}
+<urn:salt:sap-primary> {
+	<http://schema.sap.com/cdsView/I_REGION> salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:applicationComponent "BC-SRV-ADR" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_AddrOrgNamePostalAddress_REGION_0 salt:confidence "convention-based" ;
+		salt:role "master" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_REGION> .
+	salt:I_AddrOrgNamePostalAddress\#REGION salt:valueHelp _:vh_I_AddrOrgNamePostalAddress_REGION_0 ;
+		salt:hasReferenceView true .
+}
+<urn:salt:sap-primary> {
+	salt:I_AddrOrgNamePostalAddress\#REGION salt:sourceCommit "ff9fb30754abdc987e924fe05dd59fc7f56476b9" ;
+		salt:sourceRepo "SAP-samples/salt-kg" ;
+		salt:provenance "sap-primary" ;
+		salt:ddicTypeSource <https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENDDIC_BUILTIN_TYPES.html> ;
+		salt:ddicTypeLabel "String" ;
+		salt:abapType "abap.char" ;
+		rdfs:label "Region (State, Province, County)" ;
+		salt:sapFieldIRI <http://schema.sap.com/s4/I_ADDRORGNAMEPOSTALADDRESS/Field/REGION> .
+}
+<urn:salt:derived-from-data> {
+	salt:I_AddrOrgNamePostalAddress\#COUNTRY salt:sourceDocument "data/salt.duckdb split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:trainCardinality 169 ;
+		salt:fieldKind "codeList" .
+}
+<urn:salt:sap-primary> {
+	<http://schema.sap.com/cdsView/I_COUNTRYVH> salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:applicationComponent "BC-SRV-ADR" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_AddrOrgNamePostalAddress_COUNTRY_2 salt:confidence "convention-based" ;
+		salt:role "value_help" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_COUNTRYVH> .
+	salt:I_AddrOrgNamePostalAddress\#COUNTRY salt:valueHelp _:vh_I_AddrOrgNamePostalAddress_COUNTRY_2 .
+}
+<urn:salt:sap-primary> {
+	<http://schema.sap.com/cdsView/I_COUNTRYTEXT> salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:applicationComponent "BC-SRV-ADR" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_AddrOrgNamePostalAddress_COUNTRY_1 salt:confidence "convention-based" ;
+		salt:role "text" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_COUNTRYTEXT> .
+	salt:I_AddrOrgNamePostalAddress\#COUNTRY salt:valueHelp _:vh_I_AddrOrgNamePostalAddress_COUNTRY_1 .
+}
+<urn:salt:sap-primary> {
+	<http://schema.sap.com/cdsView/I_COUNTRY> salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:applicationComponent "BC-SRV-ADR" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_AddrOrgNamePostalAddress_COUNTRY_0 salt:confidence "convention-based" ;
+		salt:role "master" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_COUNTRY> .
+	salt:I_AddrOrgNamePostalAddress\#COUNTRY salt:valueHelp _:vh_I_AddrOrgNamePostalAddress_COUNTRY_0 ;
+		salt:hasReferenceView true .
+}
+<urn:salt:sap-primary> {
+	salt:I_AddrOrgNamePostalAddress\#COUNTRY salt:sourceCommit "ff9fb30754abdc987e924fe05dd59fc7f56476b9" ;
+		salt:sourceRepo "SAP-samples/salt-kg" ;
+		salt:provenance "sap-primary" ;
+		salt:ddicTypeSource <https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENDDIC_BUILTIN_TYPES.html> ;
+		salt:ddicTypeLabel "String" ;
+		salt:abapType "abap.char" ;
+		rdfs:label "Country/Region Key" ;
+		salt:sapFieldIRI <http://schema.sap.com/s4/I_ADDRORGNAMEPOSTALADDRESS/Field/COUNTRY> .
+}
+<urn:salt:derived-from-data> {
+	salt:I_AddrOrgNamePostalAddress\#ADDRESSREPRESENTATIONCODE salt:sourceDocument "data/salt.duckdb split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:trainCardinality 0 ;
+		salt:fieldKind "codeList" .
+}
+<urn:salt:sap-primary> {
+	<http://schema.sap.com/cdsView/I_ADDRESSREPRESENTATIONCODEVH> salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:applicationComponent "BC-SRV-ADR" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_AddrOrgNamePostalAddress_ADDRESSREPRESENTATIONCODE_0 salt:confidence "convention-based" ;
+		salt:role "value_help" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_ADDRESSREPRESENTATIONCODEVH> .
+	salt:I_AddrOrgNamePostalAddress\#ADDRESSREPRESENTATIONCODE salt:valueHelp _:vh_I_AddrOrgNamePostalAddress_ADDRESSREPRESENTATIONCODE_0 ;
+		salt:hasReferenceView true .
+}
+<urn:salt:sap-primary> {
+	salt:I_AddrOrgNamePostalAddress\#ADDRESSREPRESENTATIONCODE salt:sourceCommit "ff9fb30754abdc987e924fe05dd59fc7f56476b9" ;
+		salt:sourceRepo "SAP-samples/salt-kg" ;
+		salt:provenance "sap-primary" ;
+		salt:ddicTypeSource <https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENDDIC_BUILTIN_TYPES.html> ;
+		salt:ddicTypeLabel "String" ;
+		salt:abapType "abap.char" ;
+		rdfs:label "Version ID for International Addresses" ;
+		salt:sapFieldIRI <http://schema.sap.com/s4/I_ADDRORGNAMEPOSTALADDRESS/Field/ADDRESSREPRESENTATIONCODE> .
+}
+<urn:salt:derived-from-data> {
+	salt:I_AddrOrgNamePostalAddress\#ADDRESSID salt:sourceDocument "data/salt.duckdb split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:fieldKind "identifier" .
+}
+<urn:salt:convention-based> {
+	salt:I_AddrOrgNamePostalAddress\#ADDRESSID salt:hasReferenceView false .
+}
+<urn:salt:sap-primary> {
+	salt:I_AddrOrgNamePostalAddress\#ADDRESSID salt:sourceCommit "ff9fb30754abdc987e924fe05dd59fc7f56476b9" ;
+		salt:sourceRepo "SAP-samples/salt-kg" ;
+		salt:provenance "sap-primary" ;
+		salt:ddicTypeSource <https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENDDIC_BUILTIN_TYPES.html> ;
+		salt:ddicTypeLabel "String" ;
+		salt:abapType "abap.char" ;
+		rdfs:label "Address Number" ;
+		salt:sapFieldIRI <http://schema.sap.com/s4/I_ADDRORGNAMEPOSTALADDRESS/Field/ADDRESSID> .
+	salt:I_AddrOrgNamePostalAddress salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:softwareComponent "SAP_BASIS" ;
+		salt:applicationArea "BC" ;
+		salt:applicationComponent "BC-SRV-ADR" ;
+		rdfs:subClassOf salt:BCSRVADR ;
+		salt:sapViewIRI <http://schema.sap.com/cdsView/I_ADDRORGNAMEPOSTALADDRESS> .
+}
+<urn:salt:derived-from-data> {
+	salt:I_Customer\#ADDRESSID salt:sourceDocument "data/salt.duckdb split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:fieldKind "identifier" .
+}
+<urn:salt:convention-based> {
+	salt:I_Customer\#ADDRESSID salt:hasReferenceView false .
+}
+<urn:salt:sap-primary> {
+	salt:I_Customer\#ADDRESSID salt:sourceCommit "ff9fb30754abdc987e924fe05dd59fc7f56476b9" ;
+		salt:sourceRepo "SAP-samples/salt-kg" ;
+		salt:provenance "sap-primary" ;
+		salt:ddicTypeSource <https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENDDIC_BUILTIN_TYPES.html> ;
+		salt:ddicTypeLabel "String" ;
+		salt:abapType "abap.char" ;
+		salt:definition "Identification of an address (name, postal code, city, and so on) in Business Address Services." ;
+		salt:dataElement "ADRNR" ;
+		rdfs:comment "# ADRNR  ### Definition  Identification of an address (name, postal code, city, and so on) in Business Address Services." ;
+		rdfs:label "Address" ;
+		salt:sapFieldIRI <http://schema.sap.com/s4/I_CUSTOMER/Field/ADDRESSID> .
+}
+<urn:salt:derived-from-data> {
+	salt:I_Customer\#CUSTOMER salt:sourceDocument "data/salt.duckdb split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:fieldKind "identifier" .
+}
+<urn:salt:convention-based> {
+	salt:I_Customer\#CUSTOMER salt:hasReferenceView false .
+}
+<urn:salt:sap-primary> {
+	salt:I_Customer\#CUSTOMER salt:sourceCommit "ff9fb30754abdc987e924fe05dd59fc7f56476b9" ;
+		salt:sourceRepo "SAP-samples/salt-kg" ;
+		salt:provenance "sap-primary" ;
+		salt:ddicTypeSource <https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENDDIC_BUILTIN_TYPES.html> ;
+		salt:ddicTypeLabel "String" ;
+		salt:abapType "abap.char" ;
+		salt:definition "Gives an alphanumeric key, which clearly identifies the customer or vendor in the SAP system." ;
+		salt:dataElement "KUNNR" ;
+		rdfs:comment "# KUNNR  ### Definition  Gives an alphanumeric key, which clearly identifies the customer or vendor in the SAP system." ;
+		rdfs:label "Customer Number" ;
+		salt:sapFieldIRI <http://schema.sap.com/s4/I_CUSTOMER/Field/CUSTOMER> .
+	salt:Customer salt:sourceCommit "ff9fb30754abdc987e924fe05dd59fc7f56476b9" ;
+		salt:sourceRepo "SAP-samples/salt-kg" ;
+		salt:provenance "sap-primary" .
+	salt:I_Customer salt:objectNodeType salt:Customer ;
+		salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:softwareComponent "S4CORE" ;
+		salt:applicationArea "LO" ;
+		salt:applicationComponent "LO-MD-BP" ;
+		rdfs:subClassOf salt:LOMDBP ;
+		salt:sapViewIRI <http://schema.sap.com/cdsView/I_CUSTOMER> .
+}
+<urn:salt:derived-from-data> {
+	salt:I_SalesDocumentItem\#INCOTERMSCLASSIFICATION salt:sourceDocument "data/salt.duckdb split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:trainCardinality 12 ;
+		salt:fieldKind "codeList" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_SalesDocumentItem_INCOTERMSCLASSIFICATION_1 salt:confidence "convention-based" ;
+		salt:role "text" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_INCOTERMSCLASSIFICATIONTEXT> .
+	salt:I_SalesDocumentItem\#INCOTERMSCLASSIFICATION salt:valueHelp _:vh_I_SalesDocumentItem_INCOTERMSCLASSIFICATION_1 .
+	_:vh_I_SalesDocumentItem_INCOTERMSCLASSIFICATION_0 salt:confidence "convention-based" ;
+		salt:role "master" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_INCOTERMSCLASSIFICATION> .
+	salt:I_SalesDocumentItem\#INCOTERMSCLASSIFICATION salt:valueHelp _:vh_I_SalesDocumentItem_INCOTERMSCLASSIFICATION_0 ;
+		salt:hasReferenceView true .
+}
+<urn:salt:sap-primary> {
+	salt:I_SalesDocumentItem\#INCOTERMSCLASSIFICATION salt:sourceCommit "ff9fb30754abdc987e924fe05dd59fc7f56476b9" ;
+		salt:sourceRepo "SAP-samples/salt-kg" ;
+		salt:provenance "sap-primary" ;
+		salt:ddicTypeSource <https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENDDIC_BUILTIN_TYPES.html> ;
+		salt:ddicTypeLabel "String" ;
+		salt:abapType "abap.char" ;
+		salt:usage "Incoterms specify internationally recognized procedures that the shipper and the receiving party must follow for the shipping transaction to be completed successfully." ;
+		salt:definition "Commonly used trading terms that comply with the standards established by the International Chamber of Commerce (ICC)." ;
+		salt:dataElement "INCO1" ;
+		rdfs:comment "# INCO1  ### Definition  Commonly used trading terms that comply with the standards established by the International Chamber of Commerce (ICC).  ### Use  Incoterms specify internationally recognized procedures that the shipper and the receiving party must follow for the shipping transaction to be completed successfully.  ### Example  If goods are shipped through a port of departure, the appropriate Incoterm might be: FOB (\"Free On Board\"). You can provide further details (for example, the name of the port) in the secondary Incoterm field: FOB Boston, for example." ;
+		rdfs:label "Incoterms (Part 1)" ;
+		salt:sapFieldIRI <http://schema.sap.com/s4/I_SALESDOCUMENTITEM/Field/INCOTERMSCLASSIFICATION> .
+}
+<urn:salt:derived-from-data> {
+	salt:I_SalesDocumentItem\#PAYERPARTY salt:sourceDocument "data/salt.duckdb split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:trainCardinality 11963 ;
+		salt:fieldKind "identifier" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_SalesDocumentItem_PAYERPARTY_0 salt:confidence "convention-based" ;
+		salt:role "master" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_CUSTOMER> .
+	salt:I_SalesDocumentItem\#PAYERPARTY salt:valueHelp _:vh_I_SalesDocumentItem_PAYERPARTY_0 ;
+		salt:hasReferenceView true .
+}
+<urn:salt:sap-primary> {
+	salt:I_SalesDocumentItem\#PAYERPARTY salt:sourceCommit "ff9fb30754abdc987e924fe05dd59fc7f56476b9" ;
+		salt:sourceRepo "SAP-samples/salt-kg" ;
+		salt:provenance "sap-primary" ;
+		salt:ddicTypeSource <https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENDDIC_BUILTIN_TYPES.html> ;
+		salt:ddicTypeLabel "String" ;
+		salt:abapType "abap.char" ;
+		salt:usage "The payer may differ from the bill-to party who receives the bill." ;
+		salt:definition "The party who is responsible for actually paying the bill." ;
+		salt:dataElement "KUNRG" ;
+		rdfs:comment "# KUNRG  ### Definition  The party who is responsible for actually paying the bill.  ### Use  The payer may differ from the bill-to party who receives the bill." ;
+		rdfs:label "Payer" ;
+		salt:sapFieldIRI <http://schema.sap.com/s4/I_SALESDOCUMENTITEM/Field/PAYERPARTY> .
+}
+<urn:salt:derived-from-data> {
+	salt:I_SalesDocumentItem\#BILLTOPARTY salt:sourceDocument "data/salt.duckdb split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:trainCardinality 11996 ;
+		salt:fieldKind "identifier" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_SalesDocumentItem_BILLTOPARTY_0 salt:confidence "convention-based" ;
+		salt:role "master" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_CUSTOMER> .
+	salt:I_SalesDocumentItem\#BILLTOPARTY salt:valueHelp _:vh_I_SalesDocumentItem_BILLTOPARTY_0 ;
+		salt:hasReferenceView true .
+}
+<urn:salt:sap-primary> {
+	salt:I_SalesDocumentItem\#BILLTOPARTY salt:sourceCommit "ff9fb30754abdc987e924fe05dd59fc7f56476b9" ;
+		salt:sourceRepo "SAP-samples/salt-kg" ;
+		salt:provenance "sap-primary" ;
+		salt:ddicTypeSource <https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENDDIC_BUILTIN_TYPES.html> ;
+		salt:ddicTypeLabel "String" ;
+		salt:abapType "abap.char" ;
+		rdfs:label "Bill-to Party" ;
+		salt:sapFieldIRI <http://schema.sap.com/s4/I_SALESDOCUMENTITEM/Field/BILLTOPARTY> .
+}
+<urn:salt:derived-from-data> {
+	salt:I_SalesDocumentItem\#SHIPTOPARTY salt:sourceDocument "data/salt.duckdb split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:trainCardinality 14461 ;
+		salt:fieldKind "identifier" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_SalesDocumentItem_SHIPTOPARTY_0 salt:confidence "convention-based" ;
+		salt:role "master" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_CUSTOMER> .
+	salt:I_SalesDocumentItem\#SHIPTOPARTY salt:valueHelp _:vh_I_SalesDocumentItem_SHIPTOPARTY_0 ;
+		salt:hasReferenceView true .
+}
+<urn:salt:sap-primary> {
+	salt:I_SalesDocumentItem\#SHIPTOPARTY salt:sourceCommit "ff9fb30754abdc987e924fe05dd59fc7f56476b9" ;
+		salt:sourceRepo "SAP-samples/salt-kg" ;
+		salt:provenance "sap-primary" ;
+		salt:ddicTypeSource <https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENDDIC_BUILTIN_TYPES.html> ;
+		salt:ddicTypeLabel "String" ;
+		salt:abapType "abap.char" ;
+		salt:definition "The party who receives delivery of the goods." ;
+		salt:dataElement "KUNWE" ;
+		rdfs:comment "# KUNWE  ### Definition  The party who receives delivery of the goods." ;
+		rdfs:label "Ship-to Party" ;
+		salt:sapFieldIRI <http://schema.sap.com/s4/I_SALESDOCUMENTITEM/Field/SHIPTOPARTY> .
+}
+<urn:salt:derived-from-data> {
+	salt:I_SalesDocumentItem\#SOLDTOPARTY salt:sourceDocument "data/salt.duckdb split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:trainCardinality 11940 ;
+		salt:fieldKind "identifier" .
+}
+<urn:salt:sap-primary> {
+	<http://schema.sap.com/cdsView/I_CUSTOMER> salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:applicationComponent "LO-MD-BP" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_SalesDocumentItem_SOLDTOPARTY_0 salt:confidence "convention-based" ;
+		salt:role "master" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_CUSTOMER> .
+	salt:I_SalesDocumentItem\#SOLDTOPARTY salt:valueHelp _:vh_I_SalesDocumentItem_SOLDTOPARTY_0 ;
+		salt:hasReferenceView true .
+}
+<urn:salt:sap-primary> {
+	salt:I_SalesDocumentItem\#SOLDTOPARTY salt:sourceCommit "ff9fb30754abdc987e924fe05dd59fc7f56476b9" ;
+		salt:sourceRepo "SAP-samples/salt-kg" ;
+		salt:provenance "sap-primary" ;
+		salt:ddicTypeSource <https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENDDIC_BUILTIN_TYPES.html> ;
+		salt:ddicTypeLabel "String" ;
+		salt:abapType "abap.char" ;
+		salt:definition "The customer who orders the goods or services. The sold-to party is contractually responsible for sales orders." ;
+		salt:dataElement "KUNAG" ;
+		rdfs:comment "# KUNAG  ### Definition  The customer who orders the goods or services. The sold-to party is contractually responsible for sales orders." ;
+		rdfs:label "Sold-to Party" ;
+		salt:sapFieldIRI <http://schema.sap.com/s4/I_SALESDOCUMENTITEM/Field/SOLDTOPARTY> .
+}
+<urn:salt:derived-from-data> {
+	salt:I_SalesDocumentItem\#PRODUCT salt:sourceDocument "data/salt.duckdb split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:trainCardinality 145463 ;
+		salt:fieldKind "identifier" .
+}
+<urn:salt:sap-primary> {
+	<http://schema.sap.com/cdsView/I_PRODUCTSTDVH> salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:applicationComponent "LO-MD-MM" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_SalesDocumentItem_PRODUCT_2 salt:confidence "convention-based" ;
+		salt:role "value_help" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_PRODUCTSTDVH> .
+	salt:I_SalesDocumentItem\#PRODUCT salt:valueHelp _:vh_I_SalesDocumentItem_PRODUCT_2 .
+}
+<urn:salt:sap-primary> {
+	<http://schema.sap.com/cdsView/I_PRODUCTTEXT> salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:applicationComponent "LO-MD-MM" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_SalesDocumentItem_PRODUCT_1 salt:confidence "convention-based" ;
+		salt:role "text" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_PRODUCTTEXT> .
+	salt:I_SalesDocumentItem\#PRODUCT salt:valueHelp _:vh_I_SalesDocumentItem_PRODUCT_1 .
+}
+<urn:salt:sap-primary> {
+	<http://schema.sap.com/cdsView/I_PRODUCT> salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:applicationComponent "LO-MD-MM" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_SalesDocumentItem_PRODUCT_0 salt:confidence "convention-based" ;
+		salt:role "master" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_PRODUCT> .
+	salt:I_SalesDocumentItem\#PRODUCT salt:valueHelp _:vh_I_SalesDocumentItem_PRODUCT_0 ;
+		salt:hasReferenceView true .
+}
+<urn:salt:sap-primary> {
+	salt:I_SalesDocumentItem\#PRODUCT salt:sourceCommit "ff9fb30754abdc987e924fe05dd59fc7f56476b9" ;
+		salt:sourceRepo "SAP-samples/salt-kg" ;
+		salt:provenance "sap-primary" ;
+		salt:ddicTypeSource <https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENDDIC_BUILTIN_TYPES.html> ;
+		salt:ddicTypeLabel "String" ;
+		salt:abapType "abap.char" ;
+		salt:definition "Alphanumeric key uniquely identifying the material ." ;
+		salt:dataElement "MATNR" ;
+		rdfs:comment "# MATNR  ### Definition  Alphanumeric key uniquely identifying the material ." ;
+		rdfs:label "Product Number" ;
+		salt:sapFieldIRI <http://schema.sap.com/s4/I_SALESDOCUMENTITEM/Field/PRODUCT> .
+}
+<urn:salt:derived-from-data> {
+	salt:I_SalesDocumentItem\#SALESDOCUMENTITEMCATEGORY salt:sourceDocument "data/salt.duckdb split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:trainCardinality 19 ;
+		salt:fieldKind "codeList" .
+}
+<urn:salt:sap-primary> {
+	<http://schema.sap.com/cdsView/I_SALESDOCUMENTITEMCATEGORY> salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:applicationComponent "SD-SLS-GF" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_SalesDocumentItem_SALESDOCUMENTITEMCATEGORY_0 salt:confidence "convention-based" ;
+		salt:role "master" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_SALESDOCUMENTITEMCATEGORY> .
+	salt:I_SalesDocumentItem\#SALESDOCUMENTITEMCATEGORY salt:valueHelp _:vh_I_SalesDocumentItem_SALESDOCUMENTITEMCATEGORY_0 ;
+		salt:hasReferenceView true .
+}
+<urn:salt:sap-primary> {
+	salt:I_SalesDocumentItem\#SALESDOCUMENTITEMCATEGORY salt:sourceCommit "ff9fb30754abdc987e924fe05dd59fc7f56476b9" ;
+		salt:sourceRepo "SAP-samples/salt-kg" ;
+		salt:provenance "sap-primary" ;
+		salt:ddicTypeSource <https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENDDIC_BUILTIN_TYPES.html> ;
+		salt:ddicTypeLabel "String" ;
+		salt:abapType "abap.char" ;
+		salt:definition "A classification that distinguishes between different types of item (for example, free of charge items and text items) and determines how the system processes the item." ;
+		salt:dataElement "PSTYV" ;
+		rdfs:comment "# PSTYV  ### Definition  A classification that distinguishes between different types of item (for example, free of charge items and text items) and determines how the system processes the item.  ### Procedure  The system proposes an item category. If alternatives are defined for your system, you can change the item category manually in the sales document .  ### Example  If, for example, you identify an item as a free or charge item, you tell the system, in this case, to ignore normal pricing procedures." ;
+		rdfs:label "Sales Document Item Category" ;
+		salt:sapFieldIRI <http://schema.sap.com/s4/I_SALESDOCUMENTITEM/Field/SALESDOCUMENTITEMCATEGORY> .
+}
+<urn:salt:derived-from-data> {
+	salt:I_SalesDocumentItem\#SHIPPINGPOINT salt:sourceDocument "data/salt.duckdb split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:trainCardinality 80 ;
+		salt:fieldKind "codeList" .
+}
+<urn:salt:sap-primary> {
+	<http://schema.sap.com/cdsView/I_SHIPPINGPOINTSTDVH> salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:applicationComponent "LE-SHP-GF" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_SalesDocumentItem_SHIPPINGPOINT_2 salt:confidence "convention-based" ;
+		salt:role "value_help" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_SHIPPINGPOINTSTDVH> .
+	salt:I_SalesDocumentItem\#SHIPPINGPOINT salt:valueHelp _:vh_I_SalesDocumentItem_SHIPPINGPOINT_2 .
+}
+<urn:salt:sap-primary> {
+	<http://schema.sap.com/cdsView/I_SHIPPINGPOINTTEXT> salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:applicationComponent "LE-SHP-GF" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_SalesDocumentItem_SHIPPINGPOINT_1 salt:confidence "convention-based" ;
+		salt:role "text" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_SHIPPINGPOINTTEXT> .
+	salt:I_SalesDocumentItem\#SHIPPINGPOINT salt:valueHelp _:vh_I_SalesDocumentItem_SHIPPINGPOINT_1 .
+}
+<urn:salt:sap-primary> {
+	<http://schema.sap.com/cdsView/I_SHIPPINGPOINT> salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:applicationComponent "LE-SHP-GF" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_SalesDocumentItem_SHIPPINGPOINT_0 salt:confidence "convention-based" ;
+		salt:role "master" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_SHIPPINGPOINT> .
+	salt:I_SalesDocumentItem\#SHIPPINGPOINT salt:valueHelp _:vh_I_SalesDocumentItem_SHIPPINGPOINT_0 ;
+		salt:hasReferenceView true .
+}
+<urn:salt:sap-primary> {
+	salt:I_SalesDocumentItem\#SHIPPINGPOINT salt:sourceCommit "ff9fb30754abdc987e924fe05dd59fc7f56476b9" ;
+		salt:sourceRepo "SAP-samples/salt-kg" ;
+		salt:provenance "sap-primary" ;
+		salt:ddicTypeSource <https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENDDIC_BUILTIN_TYPES.html> ;
+		salt:ddicTypeLabel "String" ;
+		salt:abapType "abap.char" ;
+		salt:usage "You can predefine shipping/receiving points in the system, based on different combinations of  - Plants  - Shipping conditions  - Loading groups  During delivery processing, the shipping/receiving point is the most important criterion that you use to select deliveries.  A delivery can be shipped from only one shipping point or received at only one receiving point.  If you want to provide more detailed information about a shipping point you can specify a loading point (for example, one of a number of different loading ramps)." ;
+		salt:definition "The physical location (for example, a warehouse or collection of loading ramps) from which you ship the item." ;
+		salt:dataElement "VSTEL" ;
+		rdfs:comment "# VSTEL  ### Definition  The physical location (for example, a warehouse or collection of loading ramps) from which you ship the item.  ### Use  You can predefine shipping/receiving points in the system, based on different combinations of  - Plants  - Shipping conditions  - Loading groups  During delivery processing, the shipping/receiving point is the most important criterion that you use to select deliveries.  A delivery can be shipped from only one shipping point or received at only one receiving point.  If you want to provide more detailed information about a shipping point you can specify a loading point (for example, one of a number of different loading ramps).  ### Example  If, for example, you want to ship refrigerated goods to a certain customer by rail, the system proposes a shipping point with a suitable location and equipment for loading refrigerated goods onto rail cars.  ### Procedure  The system can propose a shipping/receiving point. If valid alternatives are predefined in your system, you can change the shipping/receiving point manually." ;
+		rdfs:label "Shipping Point / Receiving Point" ;
+		salt:sapFieldIRI <http://schema.sap.com/s4/I_SALESDOCUMENTITEM/Field/SHIPPINGPOINT> .
+}
+<urn:salt:derived-from-data> {
+	salt:I_SalesDocumentItem\#PLANT salt:sourceDocument "data/salt.duckdb split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:trainCardinality 33 ;
+		salt:fieldKind "codeList" .
+}
+<urn:salt:sap-primary> {
+	<http://schema.sap.com/cdsView/I_PLANTSTDVH> salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:applicationComponent "MM-IM-GF" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_SalesDocumentItem_PLANT_1 salt:confidence "convention-based" ;
+		salt:role "value_help" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_PLANTSTDVH> .
+	salt:I_SalesDocumentItem\#PLANT salt:valueHelp _:vh_I_SalesDocumentItem_PLANT_1 .
+}
+<urn:salt:sap-primary> {
+	<http://schema.sap.com/cdsView/I_PLANT> salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:applicationComponent "MM-IM-GF" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_SalesDocumentItem_PLANT_0 salt:confidence "convention-based" ;
+		salt:role "master" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_PLANT> .
+	salt:I_SalesDocumentItem\#PLANT salt:valueHelp _:vh_I_SalesDocumentItem_PLANT_0 ;
+		salt:hasReferenceView true .
+}
+<urn:salt:sap-primary> {
+	salt:I_SalesDocumentItem\#PLANT salt:sourceCommit "ff9fb30754abdc987e924fe05dd59fc7f56476b9" ;
+		salt:sourceRepo "SAP-samples/salt-kg" ;
+		salt:provenance "sap-primary" ;
+		salt:ddicTypeSource <https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENDDIC_BUILTIN_TYPES.html> ;
+		salt:ddicTypeLabel "String" ;
+		salt:abapType "abap.char" ;
+		salt:definition "Key that uniquely identifies a plant ." ;
+		salt:dataElement "WERKS_EXT" ;
+		rdfs:comment "# WERKS_EXT  ### Definition  Key that uniquely identifies a plant ." ;
+		rdfs:label "Plant (Own or External)" ;
+		salt:sapFieldIRI <http://schema.sap.com/s4/I_SALESDOCUMENTITEM/Field/PLANT> .
+}
+<urn:salt:derived-from-data> {
+	salt:I_SalesDocumentItem\#SALESDOCUMENTITEM salt:sourceDocument "data/salt.duckdb split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:trainCardinality 674 ;
+		salt:fieldKind "identifier" .
+}
+<urn:salt:convention-based> {
+	salt:I_SalesDocumentItem\#SALESDOCUMENTITEM salt:hasReferenceView false .
+}
+<urn:salt:sap-primary> {
+	salt:I_SalesDocumentItem\#SALESDOCUMENTITEM salt:sourceCommit "ff9fb30754abdc987e924fe05dd59fc7f56476b9" ;
+		salt:sourceRepo "SAP-samples/salt-kg" ;
+		salt:provenance "sap-primary" ;
+		salt:ddicTypeSource <https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENDDIC_BUILTIN_TYPES.html> ;
+		salt:ddicTypeLabel "Numeric text" ;
+		salt:abapType "abap.numc" ;
+		salt:definition "The number that uniquely identifies the item in the sales document ." ;
+		salt:dataElement "POSNR_VA" ;
+		rdfs:comment "# POSNR_VA  ### Definition  The number that uniquely identifies the item in the sales document ." ;
+		rdfs:label "Sales Document Item" ;
+		salt:sapFieldIRI <http://schema.sap.com/s4/I_SALESDOCUMENTITEM/Field/SALESDOCUMENTITEM> .
+}
+<urn:salt:derived-from-data> {
+	salt:I_SalesDocumentItem\#SALESDOCUMENT salt:sourceDocument "data/salt.duckdb split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:trainCardinality 340492 ;
+		salt:fieldKind "identifier" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_SalesDocumentItem_SALESDOCUMENT_1 salt:confidence "convention-based" ;
+		salt:role "value_help" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_SALESDOCUMENTSTDVH> .
+	salt:I_SalesDocumentItem\#SALESDOCUMENT salt:valueHelp _:vh_I_SalesDocumentItem_SALESDOCUMENT_1 .
+	_:vh_I_SalesDocumentItem_SALESDOCUMENT_0 salt:confidence "convention-based" ;
+		salt:role "master" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_SALESDOCUMENT> .
+	salt:I_SalesDocumentItem\#SALESDOCUMENT salt:valueHelp _:vh_I_SalesDocumentItem_SALESDOCUMENT_0 ;
+		salt:hasReferenceView true .
+}
+<urn:salt:sap-primary> {
+	salt:I_SalesDocumentItem\#SALESDOCUMENT salt:sourceCommit "ff9fb30754abdc987e924fe05dd59fc7f56476b9" ;
+		salt:sourceRepo "SAP-samples/salt-kg" ;
+		salt:provenance "sap-primary" ;
+		salt:ddicTypeSource <https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENDDIC_BUILTIN_TYPES.html> ;
+		salt:ddicTypeLabel "String" ;
+		salt:abapType "abap.char" ;
+		salt:definition "The number that uniquely identifies the sales document ." ;
+		salt:dataElement "VBELN_VA" ;
+		rdfs:comment "# VBELN_VA  ### Definition  The number that uniquely identifies the sales document ." ;
+		rdfs:label "Sales Document" ;
+		salt:sapFieldIRI <http://schema.sap.com/s4/I_SALESDOCUMENTITEM/Field/SALESDOCUMENT> .
+	salt:SalesDocumentItem salt:sourceCommit "ff9fb30754abdc987e924fe05dd59fc7f56476b9" ;
+		salt:sourceRepo "SAP-samples/salt-kg" ;
+		salt:provenance "sap-primary" .
+	salt:I_SalesDocumentItem salt:objectNodeType salt:SalesDocumentItem ;
+		salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:softwareComponent "S4CORE" ;
+		salt:applicationArea "SD" ;
+		salt:applicationComponent "SD-SLS" ;
+		rdfs:subClassOf salt:SDSLS ;
+		salt:sapViewIRI <http://schema.sap.com/cdsView/I_SALESDOCUMENTITEM> .
+}
+<urn:salt:derived-from-data> {
+	salt:I_SalesDocument\#CREATIONTIME salt:sourceDocument "data/salt.duckdb split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:trainCardinality 55524 ;
+		salt:fieldKind "identifier" .
+}
+<urn:salt:convention-based> {
+	salt:I_SalesDocument\#CREATIONTIME salt:hasReferenceView false .
+}
+<urn:salt:sap-primary> {
+	salt:I_SalesDocument\#CREATIONTIME salt:sourceCommit "ff9fb30754abdc987e924fe05dd59fc7f56476b9" ;
+		salt:sourceRepo "SAP-samples/salt-kg" ;
+		salt:provenance "sap-primary" ;
+		salt:ddicTypeSource <https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENDDIC_BUILTIN_TYPES.html> ;
+		salt:ddicTypeLabel "Time in the format HHMMSS" ;
+		salt:abapType "abap.tims" ;
+		salt:definition "The time of day at which the document was posted and stored in the system." ;
+		salt:dataElement "ERZET" ;
+		rdfs:comment "# ERZET  ### Definition  The time of day at which the document was posted and stored in the system." ;
+		rdfs:label "Time at Which Record Was Created" ;
+		salt:sapFieldIRI <http://schema.sap.com/s4/I_SALESDOCUMENT/Field/CREATIONTIME> .
+}
+<urn:salt:derived-from-data> {
+	salt:I_SalesDocument\#CREATIONDATE salt:sourceDocument "data/salt.duckdb split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:trainCardinality 743 ;
+		salt:fieldKind "identifier" .
+}
+<urn:salt:convention-based> {
+	salt:I_SalesDocument\#CREATIONDATE salt:hasReferenceView false .
+}
+<urn:salt:sap-primary> {
+	salt:I_SalesDocument\#CREATIONDATE salt:sourceCommit "ff9fb30754abdc987e924fe05dd59fc7f56476b9" ;
+		salt:sourceRepo "SAP-samples/salt-kg" ;
+		salt:provenance "sap-primary" ;
+		salt:ddicTypeSource <https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENDDIC_BUILTIN_TYPES.html> ;
+		salt:ddicTypeLabel "Date in the format YYYYMMDD" ;
+		salt:abapType "abap.dats" ;
+		rdfs:label "Record Creation Date" ;
+		salt:sapFieldIRI <http://schema.sap.com/s4/I_SALESDOCUMENT/Field/CREATIONDATE> .
+}
+<urn:salt:derived-from-data> {
+	salt:I_SalesDocument\#INCOTERMSCLASSIFICATION salt:sourceDocument "data/salt.duckdb split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:trainCardinality 12 ;
+		salt:fieldKind "codeList" .
+}
+<urn:salt:sap-primary> {
+	<http://schema.sap.com/cdsView/I_INCOTERMSCLASSIFICATIONTEXT> salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:applicationComponent "SD-BIL-GF" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_SalesDocument_INCOTERMSCLASSIFICATION_1 salt:confidence "convention-based" ;
+		salt:role "text" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_INCOTERMSCLASSIFICATIONTEXT> .
+	salt:I_SalesDocument\#INCOTERMSCLASSIFICATION salt:valueHelp _:vh_I_SalesDocument_INCOTERMSCLASSIFICATION_1 .
+}
+<urn:salt:sap-primary> {
+	<http://schema.sap.com/cdsView/I_INCOTERMSCLASSIFICATION> salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:applicationComponent "SD-BIL-GF" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_SalesDocument_INCOTERMSCLASSIFICATION_0 salt:confidence "convention-based" ;
+		salt:role "master" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_INCOTERMSCLASSIFICATION> .
+	salt:I_SalesDocument\#INCOTERMSCLASSIFICATION salt:valueHelp _:vh_I_SalesDocument_INCOTERMSCLASSIFICATION_0 ;
+		salt:hasReferenceView true .
+}
+<urn:salt:sap-primary> {
+	salt:I_SalesDocument\#INCOTERMSCLASSIFICATION salt:sourceCommit "ff9fb30754abdc987e924fe05dd59fc7f56476b9" ;
+		salt:sourceRepo "SAP-samples/salt-kg" ;
+		salt:provenance "sap-primary" ;
+		salt:ddicTypeSource <https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENDDIC_BUILTIN_TYPES.html> ;
+		salt:ddicTypeLabel "String" ;
+		salt:abapType "abap.char" ;
+		salt:usage "Incoterms specify internationally recognized procedures that the shipper and the receiving party must follow for the shipping transaction to be completed successfully." ;
+		salt:definition "Commonly used trading terms that comply with the standards established by the International Chamber of Commerce (ICC)." ;
+		salt:dataElement "INCO1" ;
+		rdfs:comment "# INCO1  ### Definition  Commonly used trading terms that comply with the standards established by the International Chamber of Commerce (ICC).  ### Use  Incoterms specify internationally recognized procedures that the shipper and the receiving party must follow for the shipping transaction to be completed successfully.  ### Example  If goods are shipped through a port of departure, the appropriate Incoterm might be: FOB (\"Free On Board\"). You can provide further details (for example, the name of the port) in the secondary Incoterm field: FOB Boston, for example." ;
+		rdfs:label "Incoterms (Part 1)" ;
+		salt:sapFieldIRI <http://schema.sap.com/s4/I_SALESDOCUMENT/Field/INCOTERMSCLASSIFICATION> .
+}
+<urn:salt:derived-from-data> {
+	salt:I_SalesDocument\#TRANSACTIONCURRENCY salt:sourceDocument "data/salt.duckdb split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:trainCardinality 27 ;
+		salt:fieldKind "codeList" .
+}
+<urn:salt:sap-primary> {
+	<http://schema.sap.com/cdsView/I_CURRENCYSTDVH> salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:applicationComponent "BC-SRV-BSF-CUR" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_SalesDocument_TRANSACTIONCURRENCY_2 salt:confidence "convention-based" ;
+		salt:role "value_help" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_CURRENCYSTDVH> .
+	salt:I_SalesDocument\#TRANSACTIONCURRENCY salt:valueHelp _:vh_I_SalesDocument_TRANSACTIONCURRENCY_2 .
+}
+<urn:salt:sap-primary> {
+	<http://schema.sap.com/cdsView/I_CURRENCYTEXT> salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:applicationComponent "BC-SRV-BSF-CUR" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_SalesDocument_TRANSACTIONCURRENCY_1 salt:confidence "convention-based" ;
+		salt:role "text" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_CURRENCYTEXT> .
+	salt:I_SalesDocument\#TRANSACTIONCURRENCY salt:valueHelp _:vh_I_SalesDocument_TRANSACTIONCURRENCY_1 .
+}
+<urn:salt:sap-primary> {
+	<http://schema.sap.com/cdsView/I_CURRENCY> salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:applicationComponent "BC-SRV-BSF-CUR" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_SalesDocument_TRANSACTIONCURRENCY_0 salt:confidence "convention-based" ;
+		salt:role "master" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_CURRENCY> .
+	salt:I_SalesDocument\#TRANSACTIONCURRENCY salt:valueHelp _:vh_I_SalesDocument_TRANSACTIONCURRENCY_0 ;
+		salt:hasReferenceView true .
+}
+<urn:salt:sap-primary> {
+	salt:I_SalesDocument\#TRANSACTIONCURRENCY salt:sourceCommit "ff9fb30754abdc987e924fe05dd59fc7f56476b9" ;
+		salt:sourceRepo "SAP-samples/salt-kg" ;
+		salt:provenance "sap-primary" ;
+		salt:ddicTypeSource <https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENDDIC_BUILTIN_TYPES.html> ;
+		salt:ddicTypeLabel "Currency key for currency fields" ;
+		salt:abapType "abap.cuky" ;
+		salt:definition "The currency that applies to the document (for example, to a sales order or an invoice)." ;
+		salt:dataElement "WAERK" ;
+		rdfs:comment "# WAERK  ### Definition  The currency that applies to the document (for example, to a sales order or an invoice).  ### Procedure  The system proposes the document currency from the customer master record of the sold-to party . You can change the currency manually in the document. If you change the currency, the system recalculates prices for the entire document." ;
+		rdfs:label "SD Document Currency" ;
+		salt:sapFieldIRI <http://schema.sap.com/s4/I_SALESDOCUMENT/Field/TRANSACTIONCURRENCY> .
+}
+<urn:salt:derived-from-data> {
+	salt:I_SalesDocument\#BILLINGCOMPANYCODE salt:sourceDocument "data/salt.duckdb split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:trainCardinality 28 ;
+		salt:fieldKind "codeList" .
+}
+<urn:salt:sap-primary> {
+	<http://schema.sap.com/cdsView/I_COMPANYCODEVH> salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:applicationComponent "FI-FIO-GL-IS" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_SalesDocument_BILLINGCOMPANYCODE_2 salt:confidence "convention-based" ;
+		salt:role "value_help" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_COMPANYCODEVH> .
+	salt:I_SalesDocument\#BILLINGCOMPANYCODE salt:valueHelp _:vh_I_SalesDocument_BILLINGCOMPANYCODE_2 .
+}
+<urn:salt:sap-primary> {
+	<http://schema.sap.com/cdsView/I_COMPANYCODESTDVH> salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:applicationComponent "FI-FIO-GL-IS" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_SalesDocument_BILLINGCOMPANYCODE_1 salt:confidence "convention-based" ;
+		salt:role "value_help" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_COMPANYCODESTDVH> .
+	salt:I_SalesDocument\#BILLINGCOMPANYCODE salt:valueHelp _:vh_I_SalesDocument_BILLINGCOMPANYCODE_1 .
+}
+<urn:salt:sap-primary> {
+	<http://schema.sap.com/cdsView/I_COMPANYCODE> salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:applicationComponent "FI-FIO-GL-IS" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_SalesDocument_BILLINGCOMPANYCODE_0 salt:confidence "convention-based" ;
+		salt:role "master" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_COMPANYCODE> .
+	salt:I_SalesDocument\#BILLINGCOMPANYCODE salt:valueHelp _:vh_I_SalesDocument_BILLINGCOMPANYCODE_0 ;
+		salt:hasReferenceView true .
+}
+<urn:salt:sap-primary> {
+	salt:I_SalesDocument\#BILLINGCOMPANYCODE salt:sourceCommit "ff9fb30754abdc987e924fe05dd59fc7f56476b9" ;
+		salt:sourceRepo "SAP-samples/salt-kg" ;
+		salt:provenance "sap-primary" ;
+		salt:ddicTypeSource <https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENDDIC_BUILTIN_TYPES.html> ;
+		salt:ddicTypeLabel "String" ;
+		salt:abapType "abap.char" ;
+		salt:definition "The company code represents an independent accounting unit (for example, a company within a corporate group ).  Balance sheets and profit and loss statements , required by law, are created at company code level." ;
+		salt:dataElement "BUKRS_VF" ;
+		rdfs:comment "# BUKRS_VF  ### Definition  The company code represents an independent accounting unit (for example, a company within a corporate group ).  Balance sheets and profit and loss statements , required by law, are created at company code level." ;
+		rdfs:label "Company Code to Be Billed" ;
+		salt:sapFieldIRI <http://schema.sap.com/s4/I_SALESDOCUMENT/Field/BILLINGCOMPANYCODE> .
+}
+<urn:salt:derived-from-data> {
+	salt:I_SalesDocument\#ORGANIZATIONDIVISION salt:sourceDocument "data/salt.duckdb split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:trainCardinality 1 ;
+		salt:fieldKind "codeList" .
+}
+<urn:salt:sap-primary> {
+	<http://schema.sap.com/cdsView/I_DIVISIONTEXT> salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:applicationComponent "SD-CRF-ORG" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_SalesDocument_ORGANIZATIONDIVISION_1 salt:confidence "convention-based" ;
+		salt:role "text" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_DIVISIONTEXT> .
+	salt:I_SalesDocument\#ORGANIZATIONDIVISION salt:valueHelp _:vh_I_SalesDocument_ORGANIZATIONDIVISION_1 .
+}
+<urn:salt:sap-primary> {
+	<http://schema.sap.com/cdsView/I_DIVISION> salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:applicationComponent "SD-CRF-ORG" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_SalesDocument_ORGANIZATIONDIVISION_0 salt:confidence "convention-based" ;
+		salt:role "master" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_DIVISION> .
+	salt:I_SalesDocument\#ORGANIZATIONDIVISION salt:valueHelp _:vh_I_SalesDocument_ORGANIZATIONDIVISION_0 ;
+		salt:hasReferenceView true .
+}
+<urn:salt:sap-primary> {
+	salt:I_SalesDocument\#ORGANIZATIONDIVISION salt:sourceCommit "ff9fb30754abdc987e924fe05dd59fc7f56476b9" ;
+		salt:sourceRepo "SAP-samples/salt-kg" ;
+		salt:provenance "sap-primary" ;
+		salt:ddicTypeSource <https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENDDIC_BUILTIN_TYPES.html> ;
+		salt:ddicTypeLabel "String" ;
+		salt:abapType "abap.char" ;
+		salt:usage "A product or service is always assigned to just one division. From the point of view of sales and distribution, the use of divisions lets you organize your sales structure around groups of similar products or product lines. This allows the people in a division who process orders and service customers to specialize within a manageable area of expertise." ;
+		salt:definition "A way of grouping materials, products, or services. The system uses divisions to determine the sales areas and the business areas for a material, product, or service." ;
+		salt:dataElement "SPART" ;
+		rdfs:comment "# SPART  ### Definition  A way of grouping materials, products, or services. The system uses divisions to determine the sales areas and the business areas for a material, product, or service.  ### Use  A product or service is always assigned to just one division. From the point of view of sales and distribution, the use of divisions lets you organize your sales structure around groups of similar products or product lines. This allows the people in a division who process orders and service customers to specialize within a manageable area of expertise.  ### Example  If a sales organization sells food and non-food products through both retail and wholesale distribution channels each distribution channel could then be further split into food and non-food divisions." ;
+		rdfs:label "Division" ;
+		salt:sapFieldIRI <http://schema.sap.com/s4/I_SALESDOCUMENT/Field/ORGANIZATIONDIVISION> .
+}
+<urn:salt:derived-from-data> {
+	salt:I_SalesDocument\#DISTRIBUTIONCHANNEL salt:sourceDocument "data/salt.duckdb split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:trainCardinality 3 ;
+		salt:fieldKind "codeList" .
+}
+<urn:salt:sap-primary> {
+	<http://schema.sap.com/cdsView/I_DISTRIBUTIONCHANNELTEXT> salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:applicationComponent "SD-CRF-ORG" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_SalesDocument_DISTRIBUTIONCHANNEL_1 salt:confidence "convention-based" ;
+		salt:role "text" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_DISTRIBUTIONCHANNELTEXT> .
+	salt:I_SalesDocument\#DISTRIBUTIONCHANNEL salt:valueHelp _:vh_I_SalesDocument_DISTRIBUTIONCHANNEL_1 .
+}
+<urn:salt:sap-primary> {
+	<http://schema.sap.com/cdsView/I_DISTRIBUTIONCHANNEL> salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:applicationComponent "SD-CRF-ORG" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_SalesDocument_DISTRIBUTIONCHANNEL_0 salt:confidence "convention-based" ;
+		salt:role "master" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_DISTRIBUTIONCHANNEL> .
+	salt:I_SalesDocument\#DISTRIBUTIONCHANNEL salt:valueHelp _:vh_I_SalesDocument_DISTRIBUTIONCHANNEL_0 ;
+		salt:hasReferenceView true .
+}
+<urn:salt:sap-primary> {
+	salt:I_SalesDocument\#DISTRIBUTIONCHANNEL salt:sourceCommit "ff9fb30754abdc987e924fe05dd59fc7f56476b9" ;
+		salt:sourceRepo "SAP-samples/salt-kg" ;
+		salt:provenance "sap-primary" ;
+		salt:ddicTypeSource <https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENDDIC_BUILTIN_TYPES.html> ;
+		salt:ddicTypeLabel "String" ;
+		salt:abapType "abap.char" ;
+		salt:usage "You can maintain information about customers and materials by sales organization and distribution channel. Within a sales organization you can deliver goods to a given customer through more than one distribution channel.  You can assign a distribution channel to one or more sales organizations. If, for example, you have numerous sales organizations, each sales organization may use the \"Wholesale\" distribution channel." ;
+		salt:definition "The way in which products or services reach the customer. Typical examples of distribution channels are wholesale, retail, or direct sales." ;
+		salt:dataElement "VTWEG" ;
+		rdfs:comment "# VTWEG  ### Definition  The way in which products or services reach the customer. Typical examples of distribution channels are wholesale, retail, or direct sales.  ### Use  You can maintain information about customers and materials by sales organization and distribution channel. Within a sales organization you can deliver goods to a given customer through more than one distribution channel.  You can assign a distribution channel to one or more sales organizations. If, for example, you have numerous sales organizations, each sales organization may use the \"Wholesale\" distribution channel.  ### Note  For each combination of sales organization and distribution channel, you can further assign one or more of the divisions that are defined for the sales organization. You can, for example, assign \"Food\" and \"Non-food\" divisions to the \"Wholesale\" distribution channel. A particular combination of sales organization, distribution channel, and division is known as a sales area ." ;
+		rdfs:label "Distribution Channel" ;
+		salt:sapFieldIRI <http://schema.sap.com/s4/I_SALESDOCUMENT/Field/DISTRIBUTIONCHANNEL> .
+}
+<urn:salt:derived-from-data> {
+	salt:I_SalesDocument\#SALESORGANIZATION salt:sourceDocument "data/salt.duckdb split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:trainCardinality 30 ;
+		salt:fieldKind "codeList" .
+}
+<urn:salt:sap-primary> {
+	<http://schema.sap.com/cdsView/I_SALESORGANIZATIONTEXT> salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:applicationComponent "SD-CRF-ORG" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_SalesDocument_SALESORGANIZATION_1 salt:confidence "convention-based" ;
+		salt:role "text" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_SALESORGANIZATIONTEXT> .
+	salt:I_SalesDocument\#SALESORGANIZATION salt:valueHelp _:vh_I_SalesDocument_SALESORGANIZATION_1 .
+}
+<urn:salt:sap-primary> {
+	<http://schema.sap.com/cdsView/I_SALESORGANIZATION> salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:applicationComponent "SD-CRF-ORG" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_SalesDocument_SALESORGANIZATION_0 salt:confidence "convention-based" ;
+		salt:role "master" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_SALESORGANIZATION> .
+	salt:I_SalesDocument\#SALESORGANIZATION salt:valueHelp _:vh_I_SalesDocument_SALESORGANIZATION_0 ;
+		salt:hasReferenceView true .
+}
+<urn:salt:sap-primary> {
+	salt:I_SalesDocument\#SALESORGANIZATION salt:sourceCommit "ff9fb30754abdc987e924fe05dd59fc7f56476b9" ;
+		salt:sourceRepo "SAP-samples/salt-kg" ;
+		salt:provenance "sap-primary" ;
+		salt:ddicTypeSource <https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENDDIC_BUILTIN_TYPES.html> ;
+		salt:ddicTypeLabel "String" ;
+		salt:abapType "abap.char" ;
+		salt:usage "You can assign any number of distribution channels and divisions to a sales organization. A particular combination of sales organization, distribution channel, and division is known as a sales area ." ;
+		salt:definition "An organizational unit responsible for the sale of certain products or services. The responsibility of a sales organization may include legal liability for products and customer claims." ;
+		salt:dataElement "VKORG" ;
+		rdfs:comment "# VKORG  ### Definition  An organizational unit responsible for the sale of certain products or services. The responsibility of a sales organization may include legal liability for products and customer claims.  ### Use  You can assign any number of distribution channels and divisions to a sales organization. A particular combination of sales organization, distribution channel, and division is known as a sales area ." ;
+		rdfs:label "Sales Organization" ;
+		salt:sapFieldIRI <http://schema.sap.com/s4/I_SALESDOCUMENT/Field/SALESORGANIZATION> .
+}
+<urn:salt:derived-from-data> {
+	salt:I_SalesDocument\#SALESDOCUMENTTYPE salt:sourceDocument "data/salt.duckdb split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:trainCardinality 11 ;
+		salt:fieldKind "codeList" .
+}
+<urn:salt:sap-primary> {
+	<http://schema.sap.com/cdsView/I_SALESDOCUMENTTYPETEXT> salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:applicationComponent "SD-SLS-GF" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_SalesDocument_SALESDOCUMENTTYPE_1 salt:confidence "convention-based" ;
+		salt:role "text" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_SALESDOCUMENTTYPETEXT> .
+	salt:I_SalesDocument\#SALESDOCUMENTTYPE salt:valueHelp _:vh_I_SalesDocument_SALESDOCUMENTTYPE_1 .
+}
+<urn:salt:sap-primary> {
+	<http://schema.sap.com/cdsView/I_SALESDOCUMENTTYPE> salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:applicationComponent "SD-SLS-GF" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_SalesDocument_SALESDOCUMENTTYPE_0 salt:confidence "convention-based" ;
+		salt:role "master" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_SALESDOCUMENTTYPE> .
+	salt:I_SalesDocument\#SALESDOCUMENTTYPE salt:valueHelp _:vh_I_SalesDocument_SALESDOCUMENTTYPE_0 ;
+		salt:hasReferenceView true .
+}
+<urn:salt:sap-primary> {
+	salt:I_SalesDocument\#SALESDOCUMENTTYPE salt:sourceCommit "ff9fb30754abdc987e924fe05dd59fc7f56476b9" ;
+		salt:sourceRepo "SAP-samples/salt-kg" ;
+		salt:provenance "sap-primary" ;
+		salt:ddicTypeSource <https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENDDIC_BUILTIN_TYPES.html> ;
+		salt:ddicTypeLabel "String" ;
+		salt:abapType "abap.char" ;
+		salt:usage "The sales document type determines how the system processes the sales document. For example, depending on the sales document type, the system determines which screens to present and which data to ask you for." ;
+		salt:definition "A classification that distinguishes between different types of sales documents." ;
+		salt:dataElement "AUART" ;
+		rdfs:comment "# AUART  ### Definition  A classification that distinguishes between different types of sales documents.  ### Use  The sales document type determines how the system processes the sales document. For example, depending on the sales document type, the system determines which screens to present and which data to ask you for." ;
+		rdfs:label "Sales Document Type" ;
+		salt:sapFieldIRI <http://schema.sap.com/s4/I_SALESDOCUMENT/Field/SALESDOCUMENTTYPE> .
+}
+<urn:salt:derived-from-data> {
+	salt:I_SalesDocument\#SHIPPINGCONDITION salt:sourceDocument "data/salt.duckdb split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:trainCardinality 45 ;
+		salt:fieldKind "codeList" .
+}
+<urn:salt:sap-primary> {
+	<http://schema.sap.com/cdsView/I_SHIPPINGCONDITIONTEXT> salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:applicationComponent "LE-SHP-GF" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_SalesDocument_SHIPPINGCONDITION_1 salt:confidence "convention-based" ;
+		salt:role "text" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_SHIPPINGCONDITIONTEXT> .
+	salt:I_SalesDocument\#SHIPPINGCONDITION salt:valueHelp _:vh_I_SalesDocument_SHIPPINGCONDITION_1 .
+}
+<urn:salt:sap-primary> {
+	<http://schema.sap.com/cdsView/I_SHIPPINGCONDITION> salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:applicationComponent "LE-SHP-GF" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_SalesDocument_SHIPPINGCONDITION_0 salt:confidence "convention-based" ;
+		salt:role "master" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_SHIPPINGCONDITION> .
+	salt:I_SalesDocument\#SHIPPINGCONDITION salt:valueHelp _:vh_I_SalesDocument_SHIPPINGCONDITION_0 ;
+		salt:hasReferenceView true .
+}
+<urn:salt:sap-primary> {
+	salt:I_SalesDocument\#SHIPPINGCONDITION salt:sourceCommit "ff9fb30754abdc987e924fe05dd59fc7f56476b9" ;
+		salt:sourceRepo "SAP-samples/salt-kg" ;
+		salt:provenance "sap-primary" ;
+		salt:ddicTypeSource <https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENDDIC_BUILTIN_TYPES.html> ;
+		salt:ddicTypeLabel "String" ;
+		salt:abapType "abap.char" ;
+		salt:usage "You can define shipping conditions in your system which correspond to the requirements of your company. You can specify a shipping condition in the customer master and in the vendor master.  Shipping point determination (outbound delivery):  The loading group , the plant and the shipping condition determine the shipping point that will be proposed by the system.  Route determination (outbound delivery):  Apart from the country and the geographical region of the shipping point, the ship-to party and the transportation group , the shipping condition determines the route that the system proposes in the order for the delivery of the goods. In the delivery, the route proposal also takes the weight group into account." ;
+		salt:definition "General shipping strategy for the delivery of goods from the vendor to the customer." ;
+		salt:dataElement "VSBED" ;
+		rdfs:comment "# VSBED  ### Definition  General shipping strategy for the delivery of goods from the vendor to the customer.  ### Use  You can define shipping conditions in your system which correspond to the requirements of your company. You can specify a shipping condition in the customer master and in the vendor master.  Shipping point determination (outbound delivery):  The loading group , the plant and the shipping condition determine the shipping point that will be proposed by the system.  Route determination (outbound delivery):  Apart from the country and the geographical region of the shipping point, the ship-to party and the transportation group , the shipping condition determines the route that the system proposes in the order for the delivery of the goods. In the delivery, the route proposal also takes the weight group into account.  ### Example  A particular customer always requires immediate delivery. You enter the appropriate shipping condition into the customer master record. This means that when you process orders for this customer, the system automatically proposes the express mail room as a shipping point and the quickest way to the airport as a route.  ### Procedure  If a shipping condition has been assigned to a sales document type in Customizing, this condition will be proposed by the system in the corresponding sales document. If there is no assignment, the system copies the relevant data from the corresponding customer master record of the sold-to party. You cannot change this value during delivery processing. The shipping condition will not be copied from the delivery into the shipment. The shipping condition is one of several criteria for selecting deliveries when you create a shipment. You can enter a shipping condition manually in the shipment where it only serves as a characteristic for grouping shipments." ;
+		rdfs:label "Shipping Conditions" ;
+		salt:sapFieldIRI <http://schema.sap.com/s4/I_SALESDOCUMENT/Field/SHIPPINGCONDITION> .
+}
+<urn:salt:derived-from-data> {
+	salt:I_SalesDocument\#CUSTOMERPAYMENTTERMS salt:sourceDocument "data/salt.duckdb split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:trainCardinality 153 ;
+		salt:fieldKind "codeList" .
+}
+<urn:salt:sap-primary> {
+	<http://schema.sap.com/cdsView/I_CUSTOMERPAYMENTTERMSTEXT> salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:applicationComponent "SD-MD-MM" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_SalesDocument_CUSTOMERPAYMENTTERMS_1 salt:confidence "convention-based" ;
+		salt:role "text" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_CUSTOMERPAYMENTTERMSTEXT> .
+	salt:I_SalesDocument\#CUSTOMERPAYMENTTERMS salt:valueHelp _:vh_I_SalesDocument_CUSTOMERPAYMENTTERMS_1 .
+}
+<urn:salt:sap-primary> {
+	<http://schema.sap.com/cdsView/I_CUSTOMERPAYMENTTERMS> salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:applicationComponent "SD-MD-MM" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_SalesDocument_CUSTOMERPAYMENTTERMS_0 salt:confidence "convention-based" ;
+		salt:role "master" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_CUSTOMERPAYMENTTERMS> .
+	salt:I_SalesDocument\#CUSTOMERPAYMENTTERMS salt:valueHelp _:vh_I_SalesDocument_CUSTOMERPAYMENTTERMS_0 ;
+		salt:hasReferenceView true .
+}
+<urn:salt:sap-primary> {
+	salt:I_SalesDocument\#CUSTOMERPAYMENTTERMS salt:sourceCommit "ff9fb30754abdc987e924fe05dd59fc7f56476b9" ;
+		salt:sourceRepo "SAP-samples/salt-kg" ;
+		salt:provenance "sap-primary" ;
+		salt:ddicTypeSource <https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENDDIC_BUILTIN_TYPES.html> ;
+		salt:ddicTypeLabel "String" ;
+		salt:abapType "abap.char" ;
+		salt:usage "It is used in sales orders, purchase orders, and invoices. Terms of payment provide information for:  - Cash management  - Dunning procedures  - Payment transactions" ;
+		salt:definition "Key for defining payment terms composed of cash discount percentages and payment periods." ;
+		salt:dataElement "DZTERM" ;
+		rdfs:comment "# DZTERM  ### Definition  Key for defining payment terms composed of cash discount percentages and payment periods.  ### Use  It is used in sales orders, purchase orders, and invoices. Terms of payment provide information for:  - Cash management  - Dunning procedures  - Payment transactions  ### Procedure  Data can be entered in the field for the terms of payment key in various ways as you enter a business transaction:  - In most business transactions, the system defaults the key specified in the master record of the customer/vendor in question.  - In some transactions (for example, credit memos), however, the system does not default the key from the master record. Despite this, you can use the key from the customer/vendor master record by entering \"*\" in the field.  - Regardless of whether or not a key is defaulted from the master record, you can manually enter a key during document entry at:  - item level in sales orders  - header level in purchase orders and invoices  ### Note  Master records have separate areas for Financial Accounting, Sales, and Purchasing. You can specify different terms of payment keys in each of these areas. When you then enter a business transaction, the application in question will use the key specified in its area of the master record." ;
+		rdfs:label "Terms of Payment Key" ;
+		salt:sapFieldIRI <http://schema.sap.com/s4/I_SALESDOCUMENT/Field/CUSTOMERPAYMENTTERMS> .
+}
+<urn:salt:derived-from-data> {
+	salt:I_SalesDocument\#SALESGROUP salt:sourceDocument "data/salt.duckdb split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:trainCardinality 501 ;
+		salt:fieldKind "codeList" .
+}
+<urn:salt:sap-primary> {
+	<http://schema.sap.com/cdsView/I_SALESGROUPTEXT> salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:applicationComponent "SD-CRF-ORG" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_SalesDocument_SALESGROUP_1 salt:confidence "convention-based" ;
+		salt:role "text" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_SALESGROUPTEXT> .
+	salt:I_SalesDocument\#SALESGROUP salt:valueHelp _:vh_I_SalesDocument_SALESGROUP_1 .
+}
+<urn:salt:sap-primary> {
+	<http://schema.sap.com/cdsView/I_SALESGROUP> salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:applicationComponent "SD-CRF-ORG" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_SalesDocument_SALESGROUP_0 salt:confidence "convention-based" ;
+		salt:role "master" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_SALESGROUP> .
+	salt:I_SalesDocument\#SALESGROUP salt:valueHelp _:vh_I_SalesDocument_SALESGROUP_0 ;
+		salt:hasReferenceView true .
+}
+<urn:salt:sap-primary> {
+	salt:I_SalesDocument\#SALESGROUP salt:sourceCommit "ff9fb30754abdc987e924fe05dd59fc7f56476b9" ;
+		salt:sourceRepo "SAP-samples/salt-kg" ;
+		salt:provenance "sap-primary" ;
+		salt:ddicTypeSource <https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENDDIC_BUILTIN_TYPES.html> ;
+		salt:ddicTypeLabel "String" ;
+		salt:abapType "abap.char" ;
+		salt:usage "By using sales groups you can designate different areas of responsibility within a sales office . When you generate sales statistics, you can use the sales group as one of the selection criteria." ;
+		salt:definition "A group of sales people who are responsible for processing sales of certain products or services." ;
+		salt:dataElement "VKGRP" ;
+		rdfs:comment "# VKGRP  ### Definition  A group of sales people who are responsible for processing sales of certain products or services.  ### Use  By using sales groups you can designate different areas of responsibility within a sales office . When you generate sales statistics, you can use the sales group as one of the selection criteria.  ### Example  If sales office personnel service both retail and wholesale markets, you can assign a sales group to each market.  ### Procedure  You assign each salesperson to a sales group in his or her user master record. You assign each customer to a particular sales group in the customer's master record ." ;
+		rdfs:label "Sales Group" ;
+		salt:sapFieldIRI <http://schema.sap.com/s4/I_SALESDOCUMENT/Field/SALESGROUP> .
+}
+<urn:salt:derived-from-data> {
+	salt:I_SalesDocument\#SALESOFFICE salt:sourceDocument "data/salt.duckdb split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:trainCardinality 29 ;
+		salt:fieldKind "codeList" .
+}
+<urn:salt:sap-primary> {
+	<http://schema.sap.com/cdsView/I_SALESOFFICETEXT> salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:applicationComponent "SD-CRF-ORG" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_SalesDocument_SALESOFFICE_1 salt:confidence "convention-based" ;
+		salt:role "text" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_SALESOFFICETEXT> .
+	salt:I_SalesDocument\#SALESOFFICE salt:valueHelp _:vh_I_SalesDocument_SALESOFFICE_1 .
+}
+<urn:salt:sap-primary> {
+	<http://schema.sap.com/cdsView/I_SALESOFFICE> salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:applicationComponent "SD-CRF-ORG" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_SalesDocument_SALESOFFICE_0 salt:confidence "convention-based" ;
+		salt:role "master" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_SALESOFFICE> .
+	salt:I_SalesDocument\#SALESOFFICE salt:valueHelp _:vh_I_SalesDocument_SALESOFFICE_0 ;
+		salt:hasReferenceView true .
+}
+<urn:salt:sap-primary> {
+	salt:I_SalesDocument\#SALESOFFICE salt:sourceCommit "ff9fb30754abdc987e924fe05dd59fc7f56476b9" ;
+		salt:sourceRepo "SAP-samples/salt-kg" ;
+		salt:provenance "sap-primary" ;
+		salt:ddicTypeSource <https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENDDIC_BUILTIN_TYPES.html> ;
+		salt:ddicTypeLabel "String" ;
+		salt:abapType "abap.char" ;
+		salt:usage "When you create sales statistics, you can use a sales office as one of the selection criteria. When you print out order confirmations, you can include the address of the sales office." ;
+		salt:definition "A physical location (for example, a branch office) that has responsibility for the sale of certain products or services within a given geographical area." ;
+		salt:dataElement "VKBUR" ;
+		rdfs:comment "# VKBUR  ### Definition  A physical location (for example, a branch office) that has responsibility for the sale of certain products or services within a given geographical area.  ### Use  When you create sales statistics, you can use a sales office as one of the selection criteria. When you print out order confirmations, you can include the address of the sales office.  ### Procedure  You can assign each customer to a sales office in the customer master record .  ### Note  Within a sales office you can establish sales groups (for example, departments) with specific sales responsibilities. Each person who works in the sales office can be assigned to a sales group in his or her user master record. Each customer can also be assigned to a particular sales group in the customer master record." ;
+		rdfs:label "Sales Office" ;
+		salt:sapFieldIRI <http://schema.sap.com/s4/I_SALESDOCUMENT/Field/SALESOFFICE> .
+}
+<urn:salt:derived-from-data> {
+	salt:I_SalesDocument\#SALESDOCUMENT salt:sourceDocument "data/salt.duckdb split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:trainCardinality 340492 ;
+		salt:fieldKind "identifier" .
+}
+<urn:salt:sap-primary> {
+	<http://schema.sap.com/cdsView/I_SALESDOCUMENTSTDVH> salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:applicationComponent "SD-SLS" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_SalesDocument_SALESDOCUMENT_1 salt:confidence "convention-based" ;
+		salt:role "value_help" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_SALESDOCUMENTSTDVH> .
+	salt:I_SalesDocument\#SALESDOCUMENT salt:valueHelp _:vh_I_SalesDocument_SALESDOCUMENT_1 .
+}
+<urn:salt:sap-primary> {
+	<http://schema.sap.com/cdsView/I_SALESDOCUMENT> salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:applicationComponent "SD-SLS" .
+}
+<urn:salt:convention-based> {
+	_:vh_I_SalesDocument_SALESDOCUMENT_0 salt:confidence "convention-based" ;
+		salt:role "master" ;
+		salt:referenceView <http://schema.sap.com/cdsView/I_SALESDOCUMENT> .
+	salt:I_SalesDocument\#SALESDOCUMENT salt:valueHelp _:vh_I_SalesDocument_SALESDOCUMENT_0 ;
+		salt:hasReferenceView true .
+}
+<urn:salt:sap-primary> {
+	salt:I_SalesDocument\#SALESDOCUMENT salt:sourceCommit "ff9fb30754abdc987e924fe05dd59fc7f56476b9" ;
+		salt:sourceRepo "SAP-samples/salt-kg" ;
+		salt:provenance "sap-primary" ;
+		salt:ddicTypeSource <https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENDDIC_BUILTIN_TYPES.html> ;
+		salt:ddicTypeLabel "String" ;
+		salt:abapType "abap.char" ;
+		salt:definition "The number that uniquely identifies the sales document ." ;
+		salt:dataElement "VBELN_VA" ;
+		rdfs:comment "# VBELN_VA  ### Definition  The number that uniquely identifies the sales document ." ;
+		rdfs:label "Sales Document" ;
+		salt:sapFieldIRI <http://schema.sap.com/s4/I_SALESDOCUMENT/Field/SALESDOCUMENT> .
+	salt:SalesDocument salt:sourceCommit "ff9fb30754abdc987e924fe05dd59fc7f56476b9" ;
+		salt:sourceRepo "SAP-samples/salt-kg" ;
+		salt:provenance "sap-primary" ;
+		rdfs:label "Sales Document" .
+	salt:I_SalesDocument salt:objectNodeType salt:SalesDocument ;
+		salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" ;
+		salt:releaseState "released" ;
+		salt:softwareComponent "S4CORE" ;
+		salt:applicationArea "SD" ;
+		salt:applicationComponent "SD-SLS" ;
+		rdfs:subClassOf salt:SDSLS ;
+		salt:sapViewIRI <http://schema.sap.com/cdsView/I_SALESDOCUMENT> .
+	salt:BC salt:sourceUrl <https://help.sap.com/doc/a546767d779848a9b772eb8bb55ce27c/6.00.29/en-US/Chapter_27__BC_Basis_ComponentsE_(2).PDF> ;
+		salt:sourcePage 1 ;
+		salt:sourceDocument "BC Basis Components, Release Notes, SAP ERP Central Component 6.0" ;
+		rdfs:label "Basis Components" ;
+		salt:applicationAreaName "Basis Components" .
+	salt:BCSRVADR salt:sourceUrl <https://help.sap.com/doc/a546767d779848a9b772eb8bb55ce27c/6.00.29/en-US/Chapter_27__BC_Basis_ComponentsE_(2).PDF> ;
+		salt:sourcePage 3 ;
+		salt:sourceDocument "BC Basis Components, Release Notes, SAP ERP Central Component 6.0" ;
+		rdfs:label "Address Management/Business Address" ;
+		salt:applicationComponentName "Address Management/Business Address" .
+	salt:BC salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" .
+	salt:BCSRVADR salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" .
+	salt:BC salt:applicationArea "BC" ;
+		a owl:Class .
+	salt:BCSRVADR salt:applicationComponent "BC-SRV-ADR" ;
+		rdfs:subClassOf salt:BC ;
+		a owl:Class .
+	salt:LO salt:sourceUrl <https://help.sap.com/doc/602d8158423146859b501686e562dbc7/6.00.29/en-US/Chapter_11__LO_Logistics_-_GeneralE_(2).PDF> ;
+		salt:sourcePage 1 ;
+		salt:sourceDocument "LO Logistics - General, Release Notes, SAP ERP Central Component 6.0" ;
+		rdfs:label "Logistics - General" ;
+		salt:applicationAreaName "Logistics - General" .
+	salt:LOMDBP salt:sourceUrl <https://help.sap.com/doc/602d8158423146859b501686e562dbc7/6.00.29/en-US/Chapter_11__LO_Logistics_-_GeneralE_(2).PDF> ;
+		salt:sourcePage 3 ;
+		salt:sourceDocument "LO Logistics - General, Release Notes, SAP ERP Central Component 6.0" ;
+		rdfs:label "Business Partners" ;
+		salt:applicationComponentName "Business Partners" .
+	salt:LO salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" .
+	salt:LOMDBP salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" .
+	salt:LO salt:applicationArea "LO" ;
+		a owl:Class .
+	salt:LOMDBP salt:applicationComponent "LO-MD-BP" ;
+		rdfs:subClassOf salt:LO ;
+		a owl:Class .
+	salt:SD salt:sourceUrl <https://help.sap.com/doc/1c9c0921e7434b23bced3e686a64a085/6.00.29/en-US/Chapter_12__SD_Sales_and_DistributionE_(2).PDF> ;
+		salt:sourcePage 1 ;
+		salt:sourceDocument "SD Sales and Distribution, Release Notes, SAP ERP Central Component 6.0" ;
+		rdfs:label "Sales and Distribution" ;
+		salt:applicationAreaName "Sales and Distribution" .
+	salt:SDSLS salt:sourceUrl <https://help.sap.com/doc/1c9c0921e7434b23bced3e686a64a085/6.00.29/en-US/Chapter_12__SD_Sales_and_DistributionE_(2).PDF> ;
+		salt:sourcePage 3 ;
+		salt:sourceDocument "SD Sales and Distribution, Release Notes, SAP ERP Central Component 6.0" ;
+		rdfs:label "Sales" ;
+		salt:applicationComponentName "Sales" .
+	salt:SD salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" .
+	salt:SDSLS salt:sourceCommit "3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62" ;
+		salt:sourceRepo "SAP/abap-atc-cr-cv-s4hc" ;
+		salt:provenance "sap-primary" .
+	salt:SD salt:applicationArea "SD" ;
+		a owl:Class .
+	salt:SDSLS salt:applicationComponent "SD-SLS" ;
+		rdfs:subClassOf salt:SD ;
+		a owl:Class .
+}

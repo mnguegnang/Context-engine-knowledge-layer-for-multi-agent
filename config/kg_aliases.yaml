@@ -1,0 +1,22 @@
+# Scored column (name in the joined table, see config.yaml evaluation.target_fields)
+# -> the SALT-KG field record that describes it: {view, field}.
+#
+# Every entry names its view explicitly. Name-only lookup is ambiguous: SALESGROUP,
+# CUSTOMERPAYMENTTERMS, SHIPPINGCONDITION and INCOTERMSCLASSIFICATION each occur in both
+# I_SALESDOCUMENT and I_SALESDOCUMENTITEM (verified 2026-09-28; the 2 records carry identical
+# labels and definitions). The view is the table the column comes from in the SALT join:
+# Klein et al. (2025), App. A.4, Listing 1, lines 5-7 (SalesDocument.*), and the released
+# JoinedTables renaming of the 2 incoterms columns.
+columns:
+  SALESGROUP:                    {view: I_SALESDOCUMENT, field: SALESGROUP}
+  CUSTOMERPAYMENTTERMS:          {view: I_SALESDOCUMENT, field: CUSTOMERPAYMENTTERMS}
+  SHIPPINGCONDITION:             {view: I_SALESDOCUMENT, field: SHIPPINGCONDITION}
+  HEADERINCOTERMSCLASSIFICATION: {view: I_SALESDOCUMENT, field: INCOTERMSCLASSIFICATION}
+  ITEMINCOTERMSCLASSIFICATION:   {view: I_SALESDOCUMENTITEM, field: INCOTERMSCLASSIFICATION}
+  # Parties' address pointers: in the SALT join these are I_Customer.ADDRESSID of each party
+  # (queries/flatten_items.sql, sold_c/bill_c/payer_c/ship_c.ADDRESSID). Blueprint 2.4.2, C4 (accepted
+  # 2026-09-29): I_CUSTOMER.ADDRESSID, the record with content (120 characters of definition).
+  ADDRESSID_SOLDTOPARTY:         {view: I_CUSTOMER, field: ADDRESSID}
+  ADDRESSID_BILLTOPARTY:         {view: I_CUSTOMER, field: ADDRESSID}
+  ADDRESSID_PAYERPARTY:          {view: I_CUSTOMER, field: ADDRESSID}
+  ADDRESSID_SHIPTOPARTY:         {view: I_CUSTOMER, field: ADDRESSID}

@@ -29,6 +29,13 @@ dataset:
         data/salt-kg/salt-kg.json: 555163e35f351b5febce241366f46220cfcd9c7bb6b102f914cdd417342503a2
         LICENSE: 600ca4e25fe11762b75a97e714707fab48bb778374e92d24c6ca068791661c11
         TDM_RESERVATION.txt: e2922953901e2fe013bbfb9768cf056009e802e6c4e4e9e080432c54deeacc66
+    sapcr:                                 # SAP Cloudification Repository, Apache-2.0; pinned commit
+      repo: SAP/abap-atc-cr-cv-s4hc        # released-object list with applicationComponent per CDS view
+      revision: 3ff3101f04f30a7aaf591865cbb48a9fbf0d2c62
+      subdir: sap-cr
+      files:                               # SHA-256 computed on the files at this commit, 2026-09-29
+        src/objectReleaseInfo_PCELatest.json: 8c703dc82f8040959298ec6ea2e1ae0edeb064d9da1713313c9bcc1450db3aa6
+        src/objectReleaseInfoLatest.json: 407843e4a566cd20beb348c07e298188d261f93950b25ea15eea66307ed6b63d
   download_timeout_s: 60
   # DuckDB table -> released SALT files, loaded as-is. expected_rows are counted on the
   # pinned revision above; they differ from the paper for items only (see Project_Notes.md).
@@ -100,6 +107,30 @@ ontology:
   column_datatypes:
     CREATIONDATE: date
     CREATIONTIME: time
+
+obkg:
+  # STAGE 2.4.2. SALT-KG field metadata (SAP-samples/salt-kg, pinned under dataset.sources.saltkg)
+  # and its additive enrichment with SAP application components and value-help references
+  # (built by scripts/build_business_context.py from pinned sources; components checked against
+  # SAP's file in tests/test_business_context.py). See PROVENANCE.md.
+  original_file: data/raw/salt-kg/data/salt-kg/salt-kg.json
+  enriched_dir: data/raw/salt-kg-enriched
+  enriched_files:                    # built by scripts/build_business_context.py, 2026-09-29 (C6/C8; re-pinned for C10)
+    salt-kg-enriched.json: a242385072c895e53ba28ec6a91781d34dd0a4b126bc1aad44dd496442851f1b
+    salt_kg_business_context.json: 22aca6dfbf742dd62fdff6136268405172b7fe10c1a0e8a52c57e411d37762f8
+    salt_columns_value_help.csv: 4cd62bc7f596a4dd323a3a1bb83c47823fa14631003f744e579a22c3b587b481
+  enriched_json: salt-kg-enriched.json
+  integrity_expected_values: 6955    # 990 fields x 7 keys + 5 views x 5 scalars (blueprint 2.4.2a)
+  aliases_file: config/kg_aliases.yaml
+  ddic_types_file: config/ddic_types.yaml
+  gate_a_report: reports/gate_a_field_descriptions.md
+  business_context_file: salt_kg_business_context.json   # in enriched_dir; per-column field kinds (C8)
+  rules_file: config/business_context.yaml
+  enriched_ontology: ontology/salt_enriched.trig           # STAGE 2.4.2 output: TriG, 1 named graph per tier
+  provenance_graphs:                                      # blueprint 2.4.2b; tier -> named graph
+    sap-primary: urn:salt:sap-primary
+    convention-based: urn:salt:convention-based
+    derived-from-data: urn:salt:derived-from-data   # C9: field kind measured on the training split
 
 evaluation:
   target_fields:

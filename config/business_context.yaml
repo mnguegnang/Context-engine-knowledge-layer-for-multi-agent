@@ -1,0 +1,137 @@
+# Rules for scripts/build_business_context.py (blueprint STAGE 2.4.2, decision C6/C8, 2026-09-29).
+# The builder adds SAP application components and value-help references to SALT-KG. Every value
+# here is data with a source and a trust tier (PROVENANCE.md); the code only applies it.
+
+# Names of SAP application components and areas (decision C10, 2026-09-29). SAP's release file has
+# no name field (45,148 records, 10 keys), so names come from SAP's release notes, which are organised
+# as the component hierarchy with "<CODE> <Name>" headings. Checked verbatim by the coder on
+# 2026-09-29 with pdftotext: page 1 is the cover, page 3 the table of contents (PDF page numbers).
+# Tier: sap-primary. Caveat: the naming documents are ECC 6.0 (2006); the codes are S/4HANA codes.
+# A code with no verified name gets no name triple (never a placeholder, never the code itself).
+component_names:
+  tier: sap-primary
+  sources:
+    SD:         {name: "Sales and Distribution", doc: "SD Sales and Distribution, Release Notes, SAP ERP Central Component 6.0", page: 1, url: "https://help.sap.com/doc/1c9c0921e7434b23bced3e686a64a085/6.00.29/en-US/Chapter_12__SD_Sales_and_DistributionE_(2).PDF"}
+    SD-SLS:     {name: "Sales", doc: "SD Sales and Distribution, Release Notes, SAP ERP Central Component 6.0", page: 3, url: "https://help.sap.com/doc/1c9c0921e7434b23bced3e686a64a085/6.00.29/en-US/Chapter_12__SD_Sales_and_DistributionE_(2).PDF"}
+    LO:         {name: "Logistics - General", doc: "LO Logistics - General, Release Notes, SAP ERP Central Component 6.0", page: 1, url: "https://help.sap.com/doc/602d8158423146859b501686e562dbc7/6.00.29/en-US/Chapter_11__LO_Logistics_-_GeneralE_(2).PDF"}
+    LO-MD-BP:   {name: "Business Partners", doc: "LO Logistics - General, Release Notes, SAP ERP Central Component 6.0", page: 3, url: "https://help.sap.com/doc/602d8158423146859b501686e562dbc7/6.00.29/en-US/Chapter_11__LO_Logistics_-_GeneralE_(2).PDF"}
+    BC:         {name: "Basis Components", doc: "BC Basis Components, Release Notes, SAP ERP Central Component 6.0", page: 1, url: "https://help.sap.com/doc/a546767d779848a9b772eb8bb55ce27c/6.00.29/en-US/Chapter_27__BC_Basis_ComponentsE_(2).PDF"}
+    BC-SRV-ADR: {name: "Address Management/Business Address", doc: "BC Basis Components, Release Notes, SAP ERP Central Component 6.0", page: 3, url: "https://help.sap.com/doc/a546767d779848a9b772eb8bb55ce27c/6.00.29/en-US/Chapter_27__BC_Basis_ComponentsE_(2).PDF"}
+
+# The SALT columns described, in the order of the released JoinedTables (Klein et al. 2025).
+columns:
+  - SALESDOCUMENT
+  - SALESOFFICE
+  - SALESGROUP
+  - CUSTOMERPAYMENTTERMS
+  - SHIPPINGCONDITION
+  - SALESDOCUMENTTYPE
+  - SALESORGANIZATION
+  - DISTRIBUTIONCHANNEL
+  - ORGANIZATIONDIVISION
+  - BILLINGCOMPANYCODE
+  - TRANSACTIONCURRENCY
+  - CREATIONDATE
+  - CREATIONTIME
+  - HEADERINCOTERMSCLASSIFICATION
+  - SALESDOCUMENTITEM
+  - PLANT
+  - SHIPPINGPOINT
+  - SALESDOCUMENTITEMCATEGORY
+  - PRODUCT
+  - SOLDTOPARTY
+  - SHIPTOPARTY
+  - BILLTOPARTY
+  - PAYERPARTY
+  - ITEMINCOTERMSCLASSIFICATION
+  - ADDRESSID_SOLDTOPARTY
+  - ADDRESSID_BILLTOPARTY
+  - ADDRESSID_PAYERPARTY
+  - ADDRESSID_SHIPTOPARTY
+  - COUNTRY
+  - REGION
+  - ADDRESSREPRESENTATIONCODE
+
+# The 8 prediction targets named by the SALT paper (Klein et al. 2025, Section 2, p. 3). This is
+# the paper's list, not our scoring scope (config.yaml evaluation.target_fields excludes 3).
+salt_paper_targets:
+  - SALESOFFICE
+  - SALESGROUP
+  - CUSTOMERPAYMENTTERMS
+  - SHIPPINGCONDITION
+  - PLANT
+  - SHIPPINGPOINT
+  - HEADERINCOTERMSCLASSIFICATION
+  - ITEMINCOTERMSCLASSIFICATION
+
+# SALT column -> SAP entity whose reference views hold its codes. Tier: convention-based. The
+# reference views are found by SAP's naming convention: I_<Entity> (master), I_<Entity>TEXT (text),
+# I_<Entity>STDVH or I_<Entity>VH (value help), each looked up in SAP's release file. The CDS source
+# declaring the association or @Consumption.valueHelpDefinition was not read.
+column_entity:
+  SALESDOCUMENT: SALESDOCUMENT
+  SALESOFFICE: SALESOFFICE
+  SALESGROUP: SALESGROUP
+  CUSTOMERPAYMENTTERMS: CUSTOMERPAYMENTTERMS
+  SHIPPINGCONDITION: SHIPPINGCONDITION
+  SALESDOCUMENTTYPE: SALESDOCUMENTTYPE
+  SALESORGANIZATION: SALESORGANIZATION
+  DISTRIBUTIONCHANNEL: DISTRIBUTIONCHANNEL
+  ORGANIZATIONDIVISION: DIVISION
+  BILLINGCOMPANYCODE: COMPANYCODE
+  TRANSACTIONCURRENCY: CURRENCY
+  HEADERINCOTERMSCLASSIFICATION: INCOTERMSCLASSIFICATION
+  ITEMINCOTERMSCLASSIFICATION: INCOTERMSCLASSIFICATION
+  PLANT: PLANT
+  SHIPPINGPOINT: SHIPPINGPOINT
+  SALESDOCUMENTITEMCATEGORY: SALESDOCUMENTITEMCATEGORY
+  PRODUCT: PRODUCT
+  SOLDTOPARTY: CUSTOMER
+  SHIPTOPARTY: CUSTOMER
+  BILLTOPARTY: CUSTOMER
+  PAYERPARTY: CUSTOMER
+  COUNTRY: COUNTRY
+  REGION: REGION
+  ADDRESSREPRESENTATIONCODE: ADDRESSREPRESENTATIONCODE
+
+# Columns with no code list: identifiers, dates, times, item numbers. They get no reference views.
+no_reference:
+  - SALESDOCUMENTITEM
+  - CREATIONDATE
+  - CREATIONTIME
+  - ADDRESSID
+  - CUSTOMER
+  - ADDRESSID_SOLDTOPARTY
+  - ADDRESSID_BILLTOPARTY
+  - ADDRESSID_PAYERPARTY
+  - ADDRESSID_SHIPTOPARTY
+
+# Reference-view roles, tried in this order for every entity (suffix appended to I_<Entity>).
+reference_roles:
+  - {role: master, suffix: ""}
+  - {role: text, suffix: TEXT}
+  - {role: value_help, suffix: STDVH}
+  - {role: value_help, suffix: VH}
+
+# Per-table ontology property (Relation.COLUMN) -> the per-column entry above that classifies it.
+# Default: the same column name. The 2 incoterms columns are renamed in the released join.
+property_columns:
+  I_SalesDocument.INCOTERMSCLASSIFICATION: HEADERINCOTERMSCLASSIFICATION
+  I_SalesDocumentItem.INCOTERMSCLASSIFICATION: ITEMINCOTERMSCLASSIFICATION
+
+# Field kind (decision C9, 2026-09-29). A column is a code list only if it has reference views AND at
+# most this many distinct values in the cardinality split. Tier: derived-from-data. Chosen from the
+# measured gap (train+validation, blueprint C9 table): 3.7x above the largest vocabulary (SALESGROUP,
+# 543) and 6.6x below the smallest identifier (SOLDTOPARTY, 13,155). On the training split alone the
+# gap is 502 to 11,940; the classification is the same (Project_Notes.md, C11).
+max_code_list_cardinality: 2000
+# The split cardinality is measured on. Blueprint line 183 and config.yaml dataset.splits define
+# train as 2018-01-01 to 2020-01-31, validation separately. Never test (leakage guard).
+cardinality_split: train
+# Where cardinality is measured: the flat table's rows of cardinality_split; a column found only in
+# the lookup table (the address table) is counted over the addresses those rows reference.
+cardinality_source:
+  table: flat_items
+  lookup_table: address
+  lookup_key: ADDRESSID
+  via: [ADDRESSID_SOLDTOPARTY, ADDRESSID_BILLTOPARTY, ADDRESSID_PAYERPARTY, ADDRESSID_SHIPTOPARTY]

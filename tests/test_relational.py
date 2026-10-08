@@ -21,6 +21,7 @@ from salt_ctx.relational import (
     check_join,
     multi_valued_documents,
     row_counts,
+    split_cardinality,
     split_case_sql,
     split_of,
 )
@@ -156,6 +157,8 @@ def _dataset(n_items: int | None = None) -> DatasetConfig:
                          "files": {f: "b" * 64 for f in files}},
                 "saltkg": {"repo": "o/k", "revision": "c" * 40, "subdir": "k",
                            "files": {"f": "d" * 64}},
+                "sapcr": {"repo": "o/s", "revision": "e" * 40, "subdir": "c",
+                          "files": {"f": "f" * 64}},
             },  # fmt: skip
             "download_timeout_s": 1,
             "tables": {
@@ -179,8 +182,9 @@ def _dataset(n_items: int | None = None) -> DatasetConfig:
     )
 
 
-def _build(raw: Path, fx: Fixture | None = None, n_items: int | None = None
-           ) -> tuple[duckdb.DuckDBPyConnection, DatasetConfig]:  # fmt: skip
+def _build(
+    raw: Path, fx: Fixture | None = None, n_items: int | None = None
+) -> tuple[duckdb.DuckDBPyConnection, DatasetConfig]:
     _write(raw, fx or Fixture())
     ds = _dataset(n_items)
     con = duckdb.connect()
@@ -498,3 +502,95 @@ def test_real_item_incoterms_vary_within_orders(
     real: tuple[duckdb.DuckDBPyConnection, DatasetConfig],
 ) -> None:
     assert multi_valued_documents(real[0], "flat_items", "ITEMINCOTERMSCLASSIFICATION") == 441
+
+
+# --- split_cardinality (decision C9) --------------------------------------------------------------
+
+
+@pytest.fixture
+def card_db() -> Iterator[duckdb.DuckDBPyConnection]:
+    """Train rows use codes A, B and address 1; test rows add code C, '' and address 2."""
+    con = duckdb.connect()
+    con.execute("CREATE TABLE flat (split VARCHAR, CODE VARCHAR, ADDR_S VARCHAR, ADDR_B VARCHAR)")
+    con.execute(
+        "INSERT INTO flat VALUES ('train', 'A', '1', '1'), ('train', 'B', '1', NULL), "
+        "('train', '', '1', '1'), ('validation', 'V', '1', '1'), ('test', 'C', '2', '2')"
+    )
+    con.execute("CREATE TABLE addr (ADDRESSID VARCHAR, COUNTRY VARCHAR)")
+    con.execute("INSERT INTO addr VALUES ('1', 'DE'), ('2', 'FR'), ('3', 'US')")
+    yield con
+    con.close()
+
+
+def test_cardinality_reads_only_its_split(card_db: duckdb.DuckDBPyConnection) -> None:
+    """Leakage guard: test-only values (code C, country FR) and '' are never counted."""
+    got = split_cardinality(
+        card_db, "flat", "train", ["CODE", "COUNTRY"], "addr", "ADDRESSID", ["ADDR_S", "ADDR_B"]
+    )
+    assert got == {"CODE": 2, "COUNTRY": 1}
+    test = split_cardinality(
+        card_db, "flat", "test", ["CODE", "COUNTRY"], "addr", "ADDRESSID", ["ADDR_S", "ADDR_B"]
+    )
+    assert test == {"CODE": 1, "COUNTRY": 1}
+
+
+def test_cardinality_follows_every_via_column(card_db: duckdb.DuckDBPyConnection) -> None:
+    card_db.execute("INSERT INTO flat VALUES ('train', 'A', NULL, '3')")
+    got = split_cardinality(
+        card_db, "flat", "train", ["COUNTRY"], "addr", "ADDRESSID", ["ADDR_S", "ADDR_B"]
+    )
+    assert got == {"COUNTRY": 2}  # DE via ADDR_S, US via ADDR_B only
+
+
+@pytest.mark.parametrize(
+    ("columns", "via", "key"),
+    [
+        (["NOPE"], ["ADDR_S"], "ADDRESSID"),
+        (["CODE"], ["NOPE"], "ADDRESSID"),
+        (["CODE"], ["ADDR_S"], "NOPE"),
+    ],
+)
+def test_cardinality_rejects_unknown_columns(
+    card_db: duckdb.DuckDBPyConnection, columns: list[str], via: list[str], key: str
+) -> None:
+    with pytest.raises(ValueError):
+        split_cardinality(card_db, "flat", "train", columns, "addr", key, via)
+
+
+@pytest.mark.data
+def test_real_classification_is_18_code_lists_13_identifiers() -> None:
+    """C9 pinned result over the 31 per-column names, training split only."""
+    import json
+
+    from salt_ctx.config import read_yaml_mapping
+    from salt_ctx.enrichment import field_kind
+
+    root = Path(__file__).resolve().parents[1]
+    cfg = load_config(root / "config.yaml", root / "config" / "budget.yaml")
+    rules = read_yaml_mapping(root / "config" / "business_context.yaml")
+    db = root / cfg.paths.duckdb_path
+    bc = root / cfg.obkg.enriched_dir / cfg.obkg.business_context_file
+    if not (db.exists() and bc.exists()):
+        pytest.skip("database or business context missing")
+    src = rules["cardinality_source"]
+    with duckdb.connect(str(db), read_only=True) as con:
+        card = split_cardinality(
+            con,
+            src["table"],
+            "train",
+            rules["columns"],
+            src["lookup_table"],
+            src["lookup_key"],
+            src["via"],
+        )
+    columns = json.loads(bc.read_text(encoding="utf-8"))["columns"]
+    kinds = {
+        c: field_kind(
+            columns[c], c, set(rules["no_reference"]), card, rules["max_code_list_cardinality"]
+        )
+        for c in rules["columns"]
+    }
+    assert sum(k == "codeList" for k in kinds.values()) == 18
+    assert sum(k == "identifier" for k in kinds.values()) == 13
+    assert kinds["SALESDOCUMENT"] == kinds["PRODUCT"] == "identifier"
+    assert kinds["SALESGROUP"] == "codeList"

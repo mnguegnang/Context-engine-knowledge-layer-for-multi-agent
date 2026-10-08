@@ -205,3 +205,41 @@ def check_join(con: duckdb.DuckDBPyConnection, cfg: DatasetConfig) -> list[str]:
         if extra:
             problems.append(f"{extra} rows in {left} are not in {right}")
     return problems
+
+
+def split_cardinality(
+    con: duckdb.DuckDBPyConnection,
+    table: str,
+    split: str,
+    columns: list[str],
+    lookup_table: str,
+    lookup_key: str,
+    via: list[str],
+) -> dict[str, int]:
+    """Distinct non-missing values of each column, in the rows of 1 split only (decision C9).
+
+    A column of ``table`` (the flat table) is counted over that table's rows of ``split``. A column
+    found only in ``lookup_table`` (the address table) is counted over the lookup rows whose
+    ``lookup_key`` is referenced from a ``split`` row through any column in ``via``. So an address
+    used only by test orders never enters a training count. ``''`` counts as missing (D2).
+
+    Raises:
+        ValueError: if a column is in neither table, or a ``via`` column is not in ``table``.
+    """
+    flat, look = set(_columns(con, table)), set(_columns(con, lookup_table))
+    if not set(via) <= flat or lookup_key not in look:
+        raise ValueError(f"lookup columns {via} / {lookup_key} not found")
+    keys = " UNION ".join(f"SELECT {v} FROM {table} WHERE split = ?" for v in via)  # nosec B608
+    out: dict[str, int] = {}
+    for col in columns:
+        if col in flat:
+            rows, params = f"{table} WHERE split = ?", [split]
+        elif col in look:
+            rows, params = f"{lookup_table} WHERE {lookup_key} IN ({keys})", [split] * len(via)
+        else:
+            raise ValueError(f"column {col!r} is in neither {table} nor {lookup_table}")
+        present = f"{col} IS NOT NULL AND CAST({col} AS VARCHAR) <> ''"
+        sql = f"SELECT count(DISTINCT {col}) FILTER (WHERE {present}) FROM {rows}"  # nosec B608
+        row = con.execute(sql, params).fetchone()
+        out[col] = int(row[0]) if row else 0
+    return out

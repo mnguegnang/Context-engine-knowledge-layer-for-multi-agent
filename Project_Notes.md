@@ -171,8 +171,141 @@ Labels: **SOURCE** = a source states it verbatim; **COMPUTED** = derived by us, 
 - **Note for STAGE 2.4.2.** Properties are per table (`I_SalesDocument#INCOTERMSCLASSIFICATION` vs
   `I_SalesDocumentItem#INCOTERMSCLASSIFICATION`); the enrichment must attach to these IRIs.
 
+## Blueprint revision 2026-09-28 (PI with the user) and STAGE 2.4.2 status
+- **Revision read and adopted.** STAGE 2.4.2 corrected from the actual SALT-KG file; application components and
+  value-help references recovered from SAP's Cloudification Repository (`SAP/abap-atc-cr-cv-s4hc`, Apache-2.0,
+  commit 3ff3101f) and verified 22/22 (`reports/verification_additional_sap_sources.md`); provenance tiers in
+  `PROVENANCE.md`; Gate A moved to the entry of 2.4.2; 5 binding recommendations (2.4.2b-g).
+- **Done (steps 1-2 of the 2.4.2 sequence):** enriched inputs vendored to `data/raw/salt-kg-enriched/` (SHA-256
+  pinned in `config.yaml`, `obkg.enriched_files`); vendored builder in `scripts/vendor/` (kept verbatim, excluded from
+  lint). **Integrity gate: 6,955 values compared, 0 mismatches.** `scripts/gate_a_dump_descriptions.py` wrote
+  `reports/gate_a_field_descriptions.md` (5 scored columns in full; 990 fields; 639 with a description; 0 parse
+  failures).
+- **STOPPED (step 3): waiting for the user's Gate A verdict below.** No enrichment code is written until then.
+
+## Conflicts C1-C7: resolved 2026-09-29
+Adjudicated by the PI with the user; blueprint section "2.4.2 ADJUDICATION of the Coder's 7 conflicts" (all accepted,
+binding, overriding earlier 2.4.2b-g text). Verified by the coder where checkable:
+- **C1** exact `fieldName == target_column`; `_` association records never enrich a datatype property (already the
+  rule in `obkg.find_field`). **C2** per-table IRIs kept; link to SAP with `salt:sapFieldIRI`. **C5** SAP wording
+  verbatim (already in `config/ddic_types.yaml`). **C7** 2,319,540 in every assertion; the paper's 2,319,944 quoted with
+  "(as published; our pinned revision has 2,319,540, see D1)".
+- **C3** record `objNodeTypes` only for the 3 views with exactly 1. Coder re-check: 1,954 entries, 1,120 unique, the 2
+  address lists set-identical (first order difference at position 14), 22 names contain "address", 1,348 labelled,
+  `I_ADDRESS_2` has `ADDRESSOBJECTTYPE`; paper Section 2, p. 3 ("These nodes reference a shared set of higher-level
+  objects") and Appendix B Table 3, p. 7 verified in the local PDF. SAP Help's `@ObjectModel.sapObjectNodeTypeReference`
+  quotes: **not re-verified by the coder** (help.sap.com redirects to a login); the decision does not depend on them.
+- **C4** applied: `ADDRESSID_*` -> `I_CUSTOMER.ADDRESSID` in `config/kg_aliases.yaml` (all 9 aliases resolve).
+- **C6** done 2026-09-29: `scripts/build_business_context.py` + `src/salt_ctx/business_context.py` (MIT), inputs pinned
+  by commit and SHA-256, third-party script and artifacts deleted after the equivalence check (PROVENANCE.md).
+
+## Conflict C8: resolved 2026-09-29 (option B, binding)
+- Field classification comes from `salt_kg_business_context.json`, per column: 24 of 31 carry reference views; the 7
+  without are identifiers and dates. Never read `valueHelp` from a field record.
+- The rewrite emits a corrected enriched file: `valueHelp` only where `fieldName == target_column` and the column is in
+  that view's SALT table: 23 records (was 72).
+- One-time equivalence test passed: rebuild = third-party artifact except 49 frozen removals; then both third-party
+  files deleted. Component values tested directly against SAP's pinned file.
+- Observation: the 2 incoterms field records carry no `valueHelp` in either version (the per-column file names them
+  HEADER/ITEMINCOTERMSCLASSIFICATION); their reference views are in the per-column file, the source per part 1.
+
+## STAGE 2.4.2b-g enrichment (2026-09-29; updated for C9 and C10 the same day)
+- `src/salt_ctx/enrichment.py`, `scripts/build_enrichment.py` -> `ontology/salt_enriched.trig`, 1,014 quads,
+  sha256 `62e2706e...2802` (deterministic: identical on rebuild). Named graphs (config `obkg.provenance_graphs`):
+  `urn:salt:sap-primary` 662, `urn:salt:convention-based` 231, `urn:salt:derived-from-data` 121. No third-party graph
+  remains (C10).
+- 31 per-table properties (C2) carry label, full comment, Definition/Use sections, data element, ABAP type, SAP DDIC
+  label + source URL, `salt:sapFieldIRI`; `salt:provenance "sap-primary"` + SALT-KG repo/commit. The SALT-KG field
+  descriptions are put in the `sap-primary` tier (SAP-samples repository, pinned commit); the blueprint's tier table
+  does not list them explicitly.
+- 6 properties have no Definition/Use because SALT-KG's `dataElementDescription` is empty for them (CREATIONDATE,
+  BILLTOPARTY, ADDRESSID, COUNTRY, REGION, ADDRESSREPRESENTATIONCODE of the address table). Omitted per 2.4.2f.
+- Class hierarchy SDSLS < SD, LOMDBP < LO, BCSRVADR < BC; table classes under their component; all 6 codes named from
+  SAP release notes with document and page (C10). Object node type on 3 classes (C3). No `objNodeTypeDesc`.
+- Reference views (`salt:hasReferenceView`, value-help nodes) kept on all columns that have them, identifiers included.
+- Field kind (C9): 18 `codeList`, 13 `identifier`, 0 unclassified, with `salt:trainCardinality`.
+- Adaptation, not a deviation: blueprint 2.4.2g is written for rdflib; `tests/test_provenance.py` uses pyoxigraph (the
+  project's RDF library), reading the union of the named graphs. 1 guard added (a test that finds no
+  provenance-bearing triple fails instead of passing vacuously).
+
+## Conflicts C9 and C10: resolved 2026-09-29 (blueprint adjudication after 2.4.2d, both upheld)
+- **C9:** field kind = `codeList` iff reference views AND training-split cardinality <= 2,000
+  (`max_code_list_cardinality`, `cardinality_split: train` in `config/business_context.yaml`); tier
+  `derived-from-data`. Coder's check: on the training split alone (1,622,789 rows) the result is the blueprint's
+  18/13 over the 31 per-column names; the 6 named columns move to `identifier`, nothing else. The blueprint's
+  cardinality table was measured on `JoinedTables_train.parquet` = train + validation (1,916,685 rows): its
+  figures (543, 13,155, 164,358, 411,966) reproduce exactly on train + validation; train alone gives 501, 11,940,
+  145,463, 340,492 ('' not counted, D2). The gap holds either way. Observation: ADDRESSREPRESENTATIONCODE has 0
+  non-empty training values but reference views, so it is `codeList` with an empty observed set; not a target.
+- **C10:** names from SAP release notes (ECC 6.0), verified by the coder with pdftotext: all 6 strings on the stated
+  pages (PDF p. 1 cover, p. 3 table of contents). BC = "Basis Components". Tier `sap-primary` with
+  `salt:sourceDocument`/`salt:sourcePage`/`salt:sourceUrl`. PROVENANCE.md corrected, including the reference-view
+  counts (48 attachments, 43 distinct views; 23/15/10 attachments by role, 19/14/10 distinct views).
+- **Not applied, with reason:** the adjudication asks to change `tests/test_obkg.py:225`. That test builds a made-up
+  view with `applicationAreaName=None` to test the Gate A report's "no name" branch; it does not read BC's real
+  value, and the branch still exists (10 of 12 reference-view components have no name). Kept unchanged.
+- **Stale statement in the release message:** "Gate A is still unrun and still blocks enrichment." Gate A was run by
+  the user on 2026-09-29, PASS 4/4 (section Gate results below).
+
+## Conflict C11: resolved 2026-09-29 (blueprint adjudication C11, option b)
+- **Decision:** value lists and the precedent index use the **training split alone** (blueprint line 183; 2.4.2e,
+  2.4.4, 2.5 unchanged). Pruning mode per field: hard only if the train-only test ceiling is >= 0.99; otherwise
+  **soft** (re-rank, never remove; recall 1.0 asserted by `test_soft_pruned_fields_never_remove_a_candidate`).
+  Soft: SALESGROUP (0.93947), SHIPPINGPOINT (0.98928). Hard: SALESOFFICE, both incoterms, SHIPPINGCONDITION,
+  CUSTOMERPAYMENTTERMS, PLANT (tightest, 0.99342).
+- **Gate B (blueprint decision table):** 0.98 per field on the hard-pruned **scored** fields. With
+  `evaluation.target_fields` (5 fields) these are 4: CUSTOMERPAYMENTTERMS, SHIPPINGCONDITION, HEADER- and
+  ITEMINCOTERMSCLASSIFICATION. The agent's release message says "5 hard-pruned fields"; the blueprint table says
+  "every hard-pruned scored field" (= 4). To confirm when Gate B is built.
+- **Coder's check:** SALESGROUP ceiling on validation with train-only lists = 0.98414 (4,660 of 293,896 rows
+  unreachable), as stated. C9 classification unchanged (18/13). The agent also accepted both coder corrections
+  (`tests/test_obkg.py:225` kept; Gate A status) and fixed 2.4.4's row count to 2,319,540.
+- **Code impact now:** none. 2.4.2 already measures on the training split; soft/hard pruning belongs to 2.4.4 and
+  the reasoner, not yet built.
+- Record of the conflict as raised:
+- **C11 (raised 2026-09-29): C9b's recall ceilings use train + validation; on the training split alone SALESGROUP's
+  ceiling is below the 0.98 guardrail.** Closed-set recall ceiling = share of test rows whose gold value appears in
+  the candidate source. Measured by the coder on `flat_items` (402,855 test rows):
+
+  | Target | ceiling, train only | ceiling, train + validation |
+  |---|---|---|
+  | SALESGROUP | **0.93947** (24,386 unreachable) | 0.98244 (7,075) |
+  | SHIPPINGPOINT | 0.98928 | 0.99342 |
+  | CUSTOMERPAYMENTTERMS | 0.99665 | 0.99665 |
+  | PLANT | 0.99342 | 0.99765 |
+  | SHIPPINGCONDITION | 0.99711 | 0.99970 |
+  | HEADER/ITEMINCOTERMSCLASSIFICATION | 0.99995 | 1.00000 |
+  | SALESOFFICE | 1.00000 | 1.00000 |
+
+  The blueprint's C9b table matches the train + validation column exactly. Blueprint line 183 and 2.4.2e/2.4.4
+  ("training split only") define train as 2018-01-01 to 2020-01-31, validation separately. If `sh:in` lists and the
+  precedent index use the training split as written, Gate B (per-field, 0.98, C9b) fails on SALESGROUP by
+  construction, before any pruning. Needs a decision: (a) the candidate source is train + validation (validation is
+  not test, so no test leakage, but validation then cannot be used for tuning), or (b) train only, and Gate B's
+  SALESGROUP reading is judged against its 0.939 ceiling, or (c) other. 
+
+## Conflicts pending reconciliation
+None.
+
 ## Gate results
 (STAGE 2.6 — written by the user only.)
+### Gate results — Gate A (descriptions)
+
+Run by: Nguegnang · Date: 2026-09-29
+
+| #  | Field                   | Q1 other field? | Q2 rule? | Q3 values? | Any yes? |
+|----|-------------------------|-----------------|----------|------------|----------|
+| 1  | SalesGroup              |   yes           |   yes    |  yes       |  yes     |
+| 2  | CustomerPaymentTerms    |   yes           |  yes     |  yes       |  yes     |
+| 3  | ShippingCondition       |    yes          |  yes     |  yes       |  yes     |
+| 4  | IncotermsClassification |  yes            |  yes     |  yes       |  yes     |
+
+**Fields with at least one yes:** 4 / 4
+
+**VERDICT:** PASS 
+
+**Notes:** The fields description capture useful details for the ontology
+
 
 ## Conflicts pending reconciliation
 None.

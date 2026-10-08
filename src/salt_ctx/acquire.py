@@ -111,7 +111,7 @@ def github_fetcher(source: SourceConfig, client: httpx.Client) -> Fetcher:
 
 
 def acquire_all(cfg: AppConfig, secrets: Secrets, client: httpx.Client) -> dict[str, list[Path]]:
-    """Download and verify both upstream sources. Returns local paths keyed by source name."""
+    """Download and verify every upstream source. Returns local paths keyed by source name."""
     sources = cfg.dataset.sources
     token = secrets.hf_token.get_secret_value() if secrets.hf_token else None
     return {
@@ -120,5 +120,8 @@ def acquire_all(cfg: AppConfig, secrets: Secrets, client: httpx.Client) -> dict[
         ),
         "saltkg": fetch_source(
             sources.saltkg, cfg.paths.raw_dir, github_fetcher(sources.saltkg, client)
+        ),
+        "sapcr": fetch_source(
+            sources.sapcr, cfg.paths.raw_dir, github_fetcher(sources.sapcr, client)
         ),
     }

@@ -89,6 +89,7 @@ class SourceConfig(_Frozen):
 class SourcesConfig(_Frozen):
     salt: SourceConfig
     saltkg: SourceConfig
+    sapcr: SourceConfig  # SAP Cloudification Repository: application components (STAGE 2.4.2)
 
 
 TableName = Annotated[str, StringConstraints(pattern=r"^[a-z][a-z0-9_]*$")]
@@ -225,10 +226,41 @@ class OntologyConfig(_Frozen):
         return self
 
 
+class ObkgConfig(_Frozen):
+    """SALT-KG metadata inputs for STAGE 2.4.2 and the Gate A report."""
+
+    original_file: Path
+    enriched_dir: Path
+    enriched_files: dict[str, Sha256] = Field(min_length=1)
+    enriched_json: str
+    integrity_expected_values: int = Field(gt=0)
+    aliases_file: Path
+    ddic_types_file: Path
+    gate_a_report: Path
+    business_context_file: str
+    rules_file: Path
+    enriched_ontology: Path
+    provenance_graphs: dict[
+        Literal["sap-primary", "third-party-mirror", "convention-based", "derived-from-data"],
+        Annotated[str, StringConstraints(pattern=r"^urn:[a-z0-9-]+:[a-z0-9-]+$")],
+    ]
+
+    @model_validator(mode="after")
+    def _enriched_json_is_pinned(self) -> ObkgConfig:
+        if self.enriched_json not in self.enriched_files:
+            raise ValueError(f"enriched_json {self.enriched_json!r} has no pinned SHA-256")
+        for name in self.enriched_files:
+            parts = PurePosixPath(name).parts
+            if name.startswith("/") or "\\" in name or ".." in parts or len(parts) != 1:
+                raise ValueError(f"enriched file must be a plain file name: {name!r}")
+        return self
+
+
 class AppConfig(_Frozen):
     paths: PathsConfig
     dataset: DatasetConfig
     ontology: OntologyConfig
+    obkg: ObkgConfig
     evaluation: EvaluationConfig
     budget: BudgetConfig
 
