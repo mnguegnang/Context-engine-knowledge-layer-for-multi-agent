@@ -1,0 +1,3001 @@
+@prefix salt: <http://example.org/salt/> .
+<urn:salt:derived-from-data> {
+	salt:org\/SalesOffice\/TITA salt:assignedToSalesArea salt:org\/SalesArea\/1600\/10\/10 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "TITA" ;
+		a salt:SalesOffice .
+	salt:org\/SalesOffice\/TIN1 salt:assignedToSalesArea salt:org\/SalesArea\/1300\/60\/10 , salt:org\/SalesArea\/0010\/10\/10 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "TIN1" ;
+		a salt:SalesOffice .
+	salt:org\/SalesOffice\/TID1 salt:assignedToSalesArea salt:org\/SalesArea\/2500\/10\/10 , salt:org\/SalesArea\/1600\/10\/10 , salt:org\/SalesArea\/1500\/10\/10 , salt:org\/SalesArea\/0300\/60\/10 , salt:org\/SalesArea\/0300\/10\/10 , salt:org\/SalesArea\/0010\/10\/10 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "TID1" ;
+		a salt:SalesOffice .
+	salt:org\/SalesOffice\/TFR1 salt:assignedToSalesArea salt:org\/SalesArea\/1600\/10\/10 , salt:org\/SalesArea\/0300\/10\/10 , salt:org\/SalesArea\/0010\/10\/10 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "TFR1" ;
+		a salt:SalesOffice .
+	salt:org\/SalesOffice\/TBR1 salt:assignedToSalesArea salt:org\/SalesArea\/1500\/10\/10 , salt:org\/SalesArea\/0300\/60\/10 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "TBR1" ;
+		a salt:SalesOffice .
+	salt:org\/SalesOffice\/4200 salt:assignedToSalesArea salt:org\/SalesArea\/4200\/10\/10 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "4200" ;
+		a salt:SalesOffice .
+	salt:org\/SalesOffice\/4000 salt:assignedToSalesArea salt:org\/SalesArea\/4000\/10\/10 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "4000" ;
+		a salt:SalesOffice .
+	salt:org\/SalesOffice\/3500 salt:assignedToSalesArea salt:org\/SalesArea\/3500\/10\/10 , salt:org\/SalesArea\/0010\/10\/10 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "3500" ;
+		a salt:SalesOffice .
+	salt:org\/SalesOffice\/3200 salt:assignedToSalesArea salt:org\/SalesArea\/3200\/10\/10 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "3200" ;
+		a salt:SalesOffice .
+	salt:org\/SalesOffice\/2800 salt:assignedToSalesArea salt:org\/SalesArea\/2800\/10\/10 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "2800" ;
+		a salt:SalesOffice .
+	salt:org\/SalesOffice\/2200 salt:assignedToSalesArea salt:org\/SalesArea\/2200\/10\/10 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "2200" ;
+		a salt:SalesOffice .
+	salt:org\/SalesOffice\/2000 salt:assignedToSalesArea salt:org\/SalesArea\/2000\/60\/10 , salt:org\/SalesArea\/2000\/10\/10 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "2000" ;
+		a salt:SalesOffice .
+	salt:org\/SalesOffice\/1700 salt:assignedToSalesArea salt:org\/SalesArea\/1300\/10\/10 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "1700" ;
+		a salt:SalesOffice .
+	salt:org\/SalesOffice\/1600 salt:assignedToSalesArea salt:org\/SalesArea\/1600\/10\/10 , salt:org\/SalesArea\/1300\/10\/10 , salt:org\/SalesArea\/0010\/10\/10 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "1600" ;
+		a salt:SalesOffice .
+	salt:org\/SalesOffice\/1500 salt:assignedToSalesArea salt:org\/SalesArea\/1500\/10\/10 , salt:org\/SalesArea\/1300\/60\/10 , salt:org\/SalesArea\/0300\/60\/10 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "1500" ;
+		a salt:SalesOffice .
+	salt:org\/SalesOffice\/1400 salt:assignedToSalesArea salt:org\/SalesArea\/1300\/60\/10 , salt:org\/SalesArea\/1300\/10\/10 , salt:org\/SalesArea\/0300\/10\/10 , salt:org\/SalesArea\/0010\/10\/10 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "1400" ;
+		a salt:SalesOffice .
+	salt:org\/SalesOffice\/1300 salt:assignedToSalesArea salt:org\/SalesArea\/2000\/10\/10 , salt:org\/SalesArea\/1300\/10\/10 , salt:org\/SalesArea\/0010\/10\/10 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "1300" ;
+		a salt:SalesOffice .
+	salt:org\/SalesOffice\/1200 salt:assignedToSalesArea salt:org\/SalesArea\/1200\/10\/10 , salt:org\/SalesArea\/0300\/60\/10 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "1200" ;
+		a salt:SalesOffice .
+	salt:org\/SalesOffice\/1100 salt:assignedToSalesArea salt:org\/SalesArea\/2000\/10\/10 , salt:org\/SalesArea\/0300\/10\/10 , salt:org\/SalesArea\/0010\/10\/10 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "1100" ;
+		a salt:SalesOffice .
+	salt:org\/SalesOffice\/1000 salt:assignedToSalesArea salt:org\/SalesArea\/0010\/10\/10 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "1000" ;
+		a salt:SalesOffice .
+	salt:org\/SalesOffice\/0900 salt:assignedToSalesArea salt:org\/SalesArea\/0300\/10\/10 , salt:org\/SalesArea\/0010\/10\/10 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "0900" ;
+		a salt:SalesOffice .
+	salt:org\/SalesOffice\/0800 salt:assignedToSalesArea salt:org\/SalesArea\/0800\/10\/10 , salt:org\/SalesArea\/0300\/60\/10 , salt:org\/SalesArea\/0010\/10\/10 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "0800" ;
+		a salt:SalesOffice .
+	salt:org\/SalesOffice\/0700 salt:assignedToSalesArea salt:org\/SalesArea\/2200\/10\/10 , salt:org\/SalesArea\/2000\/10\/10 , salt:org\/SalesArea\/1600\/10\/10 , salt:org\/SalesArea\/1300\/10\/10 , salt:org\/SalesArea\/0300\/10\/10 , salt:org\/SalesArea\/0010\/10\/10 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "0700" ;
+		a salt:SalesOffice .
+	salt:org\/SalesOffice\/0600 salt:assignedToSalesArea salt:org\/SalesArea\/0600\/10\/10 .
+	salt:org\/SalesOffice\/0500 salt:assignedToSalesArea salt:org\/SalesArea\/0010\/10\/10 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "0500" ;
+		a salt:SalesOffice .
+	salt:org\/SalesOffice\/0400 salt:assignedToSalesArea salt:org\/SalesArea\/1300\/60\/10 , salt:org\/SalesArea\/1300\/10\/10 , salt:org\/SalesArea\/0400\/10\/10 , salt:org\/SalesArea\/0010\/10\/10 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "0400" ;
+		a salt:SalesOffice .
+	salt:org\/SalesOffice\/0300 salt:assignedToSalesArea salt:org\/SalesArea\/0300\/90\/10 , salt:org\/SalesArea\/0300\/60\/10 , salt:org\/SalesArea\/0300\/10\/10 , salt:org\/SalesArea\/0010\/10\/10 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "0300" ;
+		a salt:SalesOffice .
+	salt:org\/SalesOffice\/0100 salt:assignedToSalesArea salt:org\/SalesArea\/1300\/10\/10 , salt:org\/SalesArea\/0010\/10\/10 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "0100" ;
+		a salt:SalesOffice .
+	salt:org\/SalesArea\/7800\/10\/10 salt:ofSalesOrganization salt:org\/SalesOrganization\/7800 .
+	salt:org\/SalesOffice\/0010 salt:assignedToSalesArea salt:org\/SalesArea\/7800\/10\/10 .
+	salt:org\/SalesOrganization\/7800 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "7800" ;
+		a salt:SalesOrganization .
+	salt:org\/SalesArea\/7800\/10\/10 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "7800/10/10" ;
+		a salt:SalesArea .
+	salt:org\/SalesArea\/5900\/60\/10 salt:ofSalesOrganization salt:org\/SalesOrganization\/5900 .
+	salt:org\/SalesOffice\/0010 salt:assignedToSalesArea salt:org\/SalesArea\/5900\/60\/10 .
+	salt:org\/SalesArea\/5900\/60\/10 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "5900/60/10" ;
+		a salt:SalesArea .
+	salt:org\/SalesArea\/5900\/10\/10 salt:ofSalesOrganization salt:org\/SalesOrganization\/5900 .
+	salt:org\/SalesOffice\/0010 salt:assignedToSalesArea salt:org\/SalesArea\/5900\/10\/10 .
+	salt:org\/SalesOrganization\/5900 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "5900" ;
+		a salt:SalesOrganization .
+	salt:org\/SalesArea\/5900\/10\/10 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "5900/10/10" ;
+		a salt:SalesArea .
+	salt:org\/SalesArea\/5800\/60\/10 salt:ofSalesOrganization salt:org\/SalesOrganization\/5800 .
+	salt:org\/SalesOffice\/0010 salt:assignedToSalesArea salt:org\/SalesArea\/5800\/60\/10 .
+	salt:org\/SalesArea\/5800\/60\/10 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "5800/60/10" ;
+		a salt:SalesArea .
+	salt:org\/SalesArea\/5800\/10\/10 salt:ofSalesOrganization salt:org\/SalesOrganization\/5800 .
+	salt:org\/SalesOffice\/0010 salt:assignedToSalesArea salt:org\/SalesArea\/5800\/10\/10 .
+	salt:org\/SalesOrganization\/5800 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "5800" ;
+		a salt:SalesOrganization .
+	salt:org\/SalesArea\/5800\/10\/10 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "5800/10/10" ;
+		a salt:SalesArea .
+	salt:org\/SalesArea\/5100\/10\/10 salt:ofSalesOrganization salt:org\/SalesOrganization\/5100 .
+	salt:org\/SalesOffice\/0010 salt:assignedToSalesArea salt:org\/SalesArea\/5100\/10\/10 .
+	salt:org\/SalesOrganization\/5100 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "5100" ;
+		a salt:SalesOrganization .
+	salt:org\/SalesArea\/5100\/10\/10 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "5100/10/10" ;
+		a salt:SalesArea .
+	salt:org\/SalesArea\/4700\/10\/10 salt:ofSalesOrganization salt:org\/SalesOrganization\/4700 .
+	salt:org\/SalesOffice\/0010 salt:assignedToSalesArea salt:org\/SalesArea\/4700\/10\/10 .
+	salt:org\/SalesOrganization\/4700 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "4700" ;
+		a salt:SalesOrganization .
+	salt:org\/SalesArea\/4700\/10\/10 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "4700/10/10" ;
+		a salt:SalesArea .
+	salt:org\/SalesArea\/4600\/60\/10 salt:ofSalesOrganization salt:org\/SalesOrganization\/4600 .
+	salt:org\/SalesOffice\/0010 salt:assignedToSalesArea salt:org\/SalesArea\/4600\/60\/10 .
+	salt:org\/SalesArea\/4600\/60\/10 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "4600/60/10" ;
+		a salt:SalesArea .
+	salt:org\/SalesArea\/4600\/10\/10 salt:ofSalesOrganization salt:org\/SalesOrganization\/4600 .
+	salt:org\/SalesOffice\/0010 salt:assignedToSalesArea salt:org\/SalesArea\/4600\/10\/10 .
+	salt:org\/SalesOrganization\/4600 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "4600" ;
+		a salt:SalesOrganization .
+	salt:org\/SalesArea\/4600\/10\/10 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "4600/10/10" ;
+		a salt:SalesArea .
+	salt:org\/SalesArea\/4200\/10\/10 salt:ofSalesOrganization salt:org\/SalesOrganization\/4200 .
+	salt:org\/SalesOffice\/0010 salt:assignedToSalesArea salt:org\/SalesArea\/4200\/10\/10 .
+	salt:org\/SalesOrganization\/4200 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "4200" ;
+		a salt:SalesOrganization .
+	salt:org\/SalesArea\/4200\/10\/10 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "4200/10/10" ;
+		a salt:SalesArea .
+	salt:org\/SalesArea\/4100\/10\/10 salt:ofSalesOrganization salt:org\/SalesOrganization\/4100 .
+	salt:org\/SalesOffice\/0010 salt:assignedToSalesArea salt:org\/SalesArea\/4100\/10\/10 .
+	salt:org\/SalesOrganization\/4100 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "4100" ;
+		a salt:SalesOrganization .
+	salt:org\/SalesArea\/4100\/10\/10 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "4100/10/10" ;
+		a salt:SalesArea .
+	salt:org\/SalesArea\/4000\/10\/10 salt:ofSalesOrganization salt:org\/SalesOrganization\/4000 .
+	salt:org\/SalesOffice\/0010 salt:assignedToSalesArea salt:org\/SalesArea\/4000\/10\/10 .
+	salt:org\/SalesOrganization\/4000 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "4000" ;
+		a salt:SalesOrganization .
+	salt:org\/SalesArea\/4000\/10\/10 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "4000/10/10" ;
+		a salt:SalesArea .
+	salt:org\/SalesArea\/3600\/10\/10 salt:ofSalesOrganization salt:org\/SalesOrganization\/3600 .
+	salt:org\/SalesOffice\/0010 salt:assignedToSalesArea salt:org\/SalesArea\/3600\/10\/10 .
+	salt:org\/SalesOrganization\/3600 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "3600" ;
+		a salt:SalesOrganization .
+	salt:org\/SalesArea\/3600\/10\/10 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "3600/10/10" ;
+		a salt:SalesArea .
+	salt:org\/SalesArea\/3500\/10\/10 salt:ofSalesOrganization salt:org\/SalesOrganization\/3500 .
+	salt:org\/SalesOffice\/0010 salt:assignedToSalesArea salt:org\/SalesArea\/3500\/10\/10 .
+	salt:org\/SalesOrganization\/3500 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "3500" ;
+		a salt:SalesOrganization .
+	salt:org\/SalesArea\/3500\/10\/10 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "3500/10/10" ;
+		a salt:SalesArea .
+	salt:org\/SalesArea\/3200\/10\/10 salt:ofSalesOrganization salt:org\/SalesOrganization\/3200 .
+	salt:org\/SalesOffice\/0010 salt:assignedToSalesArea salt:org\/SalesArea\/3200\/10\/10 .
+	salt:org\/SalesOrganization\/3200 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "3200" ;
+		a salt:SalesOrganization .
+	salt:org\/SalesArea\/3200\/10\/10 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "3200/10/10" ;
+		a salt:SalesArea .
+	salt:org\/SalesArea\/3100\/10\/10 salt:ofSalesOrganization salt:org\/SalesOrganization\/3100 .
+	salt:org\/SalesOffice\/0010 salt:assignedToSalesArea salt:org\/SalesArea\/3100\/10\/10 .
+	salt:org\/SalesOrganization\/3100 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "3100" ;
+		a salt:SalesOrganization .
+	salt:org\/SalesArea\/3100\/10\/10 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "3100/10/10" ;
+		a salt:SalesArea .
+	salt:org\/SalesArea\/2800\/10\/10 salt:ofSalesOrganization salt:org\/SalesOrganization\/2800 .
+	salt:org\/SalesOffice\/0010 salt:assignedToSalesArea salt:org\/SalesArea\/2800\/10\/10 .
+	salt:org\/SalesOrganization\/2800 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "2800" ;
+		a salt:SalesOrganization .
+	salt:org\/SalesArea\/2800\/10\/10 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "2800/10/10" ;
+		a salt:SalesArea .
+	salt:org\/SalesArea\/2500\/10\/10 salt:ofSalesOrganization salt:org\/SalesOrganization\/2500 .
+	salt:org\/SalesOffice\/0010 salt:assignedToSalesArea salt:org\/SalesArea\/2500\/10\/10 .
+	salt:org\/SalesOrganization\/2500 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "2500" ;
+		a salt:SalesOrganization .
+	salt:org\/SalesArea\/2500\/10\/10 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "2500/10/10" ;
+		a salt:SalesArea .
+	salt:org\/SalesArea\/2200\/60\/10 salt:ofSalesOrganization salt:org\/SalesOrganization\/2200 .
+	salt:org\/SalesOffice\/0010 salt:assignedToSalesArea salt:org\/SalesArea\/2200\/60\/10 .
+	salt:org\/SalesArea\/2200\/60\/10 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "2200/60/10" ;
+		a salt:SalesArea .
+	salt:org\/SalesArea\/2200\/10\/10 salt:ofSalesOrganization salt:org\/SalesOrganization\/2200 .
+	salt:org\/SalesOffice\/0010 salt:assignedToSalesArea salt:org\/SalesArea\/2200\/10\/10 .
+	salt:org\/SalesOrganization\/2200 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "2200" ;
+		a salt:SalesOrganization .
+	salt:org\/SalesArea\/2200\/10\/10 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "2200/10/10" ;
+		a salt:SalesArea .
+	salt:org\/SalesArea\/2040\/10\/10 salt:ofSalesOrganization salt:org\/SalesOrganization\/2040 .
+	salt:org\/SalesOffice\/0010 salt:assignedToSalesArea salt:org\/SalesArea\/2040\/10\/10 .
+	salt:org\/SalesOrganization\/2040 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "2040" ;
+		a salt:SalesOrganization .
+	salt:org\/SalesArea\/2040\/10\/10 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "2040/10/10" ;
+		a salt:SalesArea .
+	salt:org\/SalesArea\/2000\/60\/10 salt:ofSalesOrganization salt:org\/SalesOrganization\/2000 .
+	salt:org\/SalesOffice\/0010 salt:assignedToSalesArea salt:org\/SalesArea\/2000\/60\/10 .
+	salt:org\/SalesArea\/2000\/60\/10 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "2000/60/10" ;
+		a salt:SalesArea .
+	salt:org\/SalesArea\/2000\/10\/10 salt:ofSalesOrganization salt:org\/SalesOrganization\/2000 .
+	salt:org\/SalesOffice\/0010 salt:assignedToSalesArea salt:org\/SalesArea\/2000\/10\/10 .
+	salt:org\/SalesOrganization\/2000 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "2000" ;
+		a salt:SalesOrganization .
+	salt:org\/SalesArea\/2000\/10\/10 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "2000/10/10" ;
+		a salt:SalesArea .
+	salt:org\/SalesArea\/1800\/10\/10 salt:ofSalesOrganization salt:org\/SalesOrganization\/1800 .
+	salt:org\/SalesOffice\/0010 salt:assignedToSalesArea salt:org\/SalesArea\/1800\/10\/10 .
+	salt:org\/SalesOrganization\/1800 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "1800" ;
+		a salt:SalesOrganization .
+	salt:org\/SalesArea\/1800\/10\/10 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "1800/10/10" ;
+		a salt:SalesArea .
+	salt:org\/SalesArea\/1600\/10\/10 salt:ofSalesOrganization salt:org\/SalesOrganization\/1600 .
+	salt:org\/SalesOffice\/0010 salt:assignedToSalesArea salt:org\/SalesArea\/1600\/10\/10 .
+	salt:org\/SalesOrganization\/1600 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "1600" ;
+		a salt:SalesOrganization .
+	salt:org\/SalesArea\/1600\/10\/10 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "1600/10/10" ;
+		a salt:SalesArea .
+	salt:org\/SalesArea\/1500\/10\/10 salt:ofSalesOrganization salt:org\/SalesOrganization\/1500 .
+	salt:org\/SalesOffice\/0010 salt:assignedToSalesArea salt:org\/SalesArea\/1500\/10\/10 .
+	salt:org\/SalesOrganization\/1500 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "1500" ;
+		a salt:SalesOrganization .
+	salt:org\/SalesArea\/1500\/10\/10 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "1500/10/10" ;
+		a salt:SalesArea .
+	salt:org\/SalesArea\/1300\/60\/10 salt:ofSalesOrganization salt:org\/SalesOrganization\/1300 .
+	salt:org\/SalesOffice\/0010 salt:assignedToSalesArea salt:org\/SalesArea\/1300\/60\/10 .
+	salt:org\/SalesArea\/1300\/60\/10 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "1300/60/10" ;
+		a salt:SalesArea .
+	salt:org\/SalesArea\/1300\/10\/10 salt:ofSalesOrganization salt:org\/SalesOrganization\/1300 .
+	salt:org\/SalesOffice\/0010 salt:assignedToSalesArea salt:org\/SalesArea\/1300\/10\/10 .
+	salt:org\/SalesOrganization\/1300 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "1300" ;
+		a salt:SalesOrganization .
+	salt:org\/SalesArea\/1300\/10\/10 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "1300/10/10" ;
+		a salt:SalesArea .
+	salt:org\/SalesArea\/1250\/10\/10 salt:ofSalesOrganization salt:org\/SalesOrganization\/1250 .
+	salt:org\/SalesOffice\/0010 salt:assignedToSalesArea salt:org\/SalesArea\/1250\/10\/10 .
+	salt:org\/SalesOrganization\/1250 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "1250" ;
+		a salt:SalesOrganization .
+	salt:org\/SalesArea\/1250\/10\/10 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "1250/10/10" ;
+		a salt:SalesArea .
+	salt:org\/SalesArea\/1200\/10\/10 salt:ofSalesOrganization salt:org\/SalesOrganization\/1200 .
+	salt:org\/SalesOffice\/0010 salt:assignedToSalesArea salt:org\/SalesArea\/1200\/10\/10 .
+	salt:org\/SalesOrganization\/1200 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "1200" ;
+		a salt:SalesOrganization .
+	salt:org\/SalesArea\/1200\/10\/10 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "1200/10/10" ;
+		a salt:SalesArea .
+	salt:org\/SalesArea\/0800\/10\/10 salt:ofSalesOrganization salt:org\/SalesOrganization\/0800 .
+	salt:org\/SalesOffice\/0010 salt:assignedToSalesArea salt:org\/SalesArea\/0800\/10\/10 .
+	salt:org\/SalesOrganization\/0800 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "0800" ;
+		a salt:SalesOrganization .
+	salt:org\/SalesArea\/0800\/10\/10 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "0800/10/10" ;
+		a salt:SalesArea .
+	salt:org\/SalesArea\/0700\/10\/10 salt:ofSalesOrganization salt:org\/SalesOrganization\/0700 .
+	salt:org\/SalesOffice\/0010 salt:assignedToSalesArea salt:org\/SalesArea\/0700\/10\/10 .
+	salt:org\/SalesOrganization\/0700 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "0700" ;
+		a salt:SalesOrganization .
+	salt:org\/SalesArea\/0700\/10\/10 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "0700/10/10" ;
+		a salt:SalesArea .
+	salt:org\/SalesArea\/0600\/10\/10 salt:ofSalesOrganization salt:org\/SalesOrganization\/0600 .
+	salt:org\/SalesOffice\/0010 salt:assignedToSalesArea salt:org\/SalesArea\/0600\/10\/10 .
+	salt:org\/SalesOrganization\/0600 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "0600" ;
+		a salt:SalesOrganization .
+	salt:org\/SalesArea\/0600\/10\/10 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "0600/10/10" ;
+		a salt:SalesArea .
+	salt:org\/SalesArea\/0400\/10\/10 salt:ofSalesOrganization salt:org\/SalesOrganization\/0400 .
+	salt:org\/SalesOffice\/0010 salt:assignedToSalesArea salt:org\/SalesArea\/0400\/10\/10 .
+	salt:org\/SalesOrganization\/0400 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "0400" ;
+		a salt:SalesOrganization .
+	salt:org\/SalesArea\/0400\/10\/10 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "0400/10/10" ;
+		a salt:SalesArea .
+	salt:org\/SalesArea\/0300\/90\/10 salt:ofSalesOrganization salt:org\/SalesOrganization\/0300 .
+	salt:org\/SalesOffice\/0010 salt:assignedToSalesArea salt:org\/SalesArea\/0300\/90\/10 .
+	salt:org\/SalesArea\/0300\/90\/10 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "0300/90/10" ;
+		a salt:SalesArea .
+	salt:org\/SalesArea\/0300\/60\/10 salt:ofSalesOrganization salt:org\/SalesOrganization\/0300 .
+	salt:org\/SalesOffice\/0010 salt:assignedToSalesArea salt:org\/SalesArea\/0300\/60\/10 .
+	salt:org\/SalesArea\/0300\/60\/10 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "0300/60/10" ;
+		a salt:SalesArea .
+	salt:org\/SalesArea\/0300\/10\/10 salt:ofSalesOrganization salt:org\/SalesOrganization\/0300 .
+	salt:org\/SalesOffice\/0010 salt:assignedToSalesArea salt:org\/SalesArea\/0300\/10\/10 .
+	salt:org\/SalesOrganization\/0300 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "0300" ;
+		a salt:SalesOrganization .
+	salt:org\/SalesArea\/0300\/10\/10 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "0300/10/10" ;
+		a salt:SalesArea .
+	salt:org\/SalesArea\/0010\/10\/10 salt:ofSalesOrganization salt:org\/SalesOrganization\/0010 .
+	salt:org\/SalesOffice\/0010 salt:assignedToSalesArea salt:org\/SalesArea\/0010\/10\/10 .
+	salt:org\/SalesOrganization\/0010 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "0010" ;
+		a salt:SalesOrganization .
+	salt:org\/SalesArea\/0010\/10\/10 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "0010/10/10" ;
+		a salt:SalesArea .
+	salt:org\/SalesGroup\/U01 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "U01" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/RJ salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "RJ" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/RIC salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "RIC" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/R99 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "R99" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/R96 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "R96" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/R74 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "R74" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/R73 salt:assignedToSalesOffice salt:org\/SalesOffice\/0600 , salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "R73" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/R71 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "R71" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/R64 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "R64" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/R60 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "R60" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/R57 salt:assignedToSalesOffice salt:org\/SalesOffice\/0600 , salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "R57" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/R56 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "R56" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/R53 salt:assignedToSalesOffice salt:org\/SalesOffice\/0600 , salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "R53" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/R36 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "R36" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/R10 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "R10" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/R09 salt:assignedToSalesOffice salt:org\/SalesOffice\/0600 .
+	salt:org\/SalesOffice\/0600 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "0600" ;
+		a salt:SalesOffice .
+	salt:org\/SalesGroup\/R09 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "R09" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/R02 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "R02" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/MW salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "MW" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/JA salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "JA" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/H13 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "H13" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/H10 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "H10" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/D34 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "D34" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/D33 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "D33" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/D32 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "D32" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/D30 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "D30" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/D29 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "D29" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/D28 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "D28" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/D25 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "D25" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/D23 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "D23" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/D18 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "D18" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/D14 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "D14" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/D12 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "D12" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/AG salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "AG" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/999 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "999" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/998 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "998" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/997 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "997" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/994 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "994" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/993 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "993" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/992 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "992" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/991 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "991" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/988 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "988" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/987 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "987" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/985 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "985" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/984 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "984" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/983 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "983" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/982 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "982" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/978 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "978" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/976 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "976" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/975 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "975" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/974 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "974" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/964 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "964" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/963 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "963" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/957 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "957" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/956 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "956" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/954 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "954" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/953 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "953" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/951 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "951" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/950 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "950" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/949 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "949" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/943 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "943" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/940 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "940" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/939 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "939" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/938 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "938" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/934 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "934" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/931 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "931" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/928 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "928" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/925 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "925" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/924 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "924" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/921 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "921" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/917 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "917" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/914 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "914" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/913 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "913" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/912 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "912" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/911 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "911" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/903 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "903" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/902 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "902" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/901 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "901" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/900 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "900" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/899 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "899" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/898 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "898" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/895 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "895" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/894 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "894" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/893 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "893" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/892 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "892" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/891 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "891" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/890 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "890" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/889 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "889" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/884 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "884" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/882 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "882" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/877 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "877" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/873 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "873" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/869 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "869" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/864 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "864" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/860 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "860" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/849 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "849" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/846 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "846" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/844 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "844" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/838 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "838" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/837 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "837" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/836 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "836" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/834 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "834" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/833 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "833" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/832 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "832" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/831 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "831" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/828 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "828" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/827 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "827" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/823 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "823" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/822 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "822" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/818 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "818" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/816 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "816" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/813 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "813" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/810 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "810" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/809 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "809" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/808 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "808" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/807 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "807" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/806 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "806" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/803 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "803" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/802 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "802" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/801 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "801" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/800 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "800" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/796 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "796" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/794 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "794" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/793 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "793" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/789 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "789" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/788 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "788" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/784 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "784" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/779 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "779" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/775 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "775" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/769 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "769" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/768 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "768" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/767 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "767" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/766 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "766" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/765 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "765" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/764 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "764" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/762 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "762" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/759 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "759" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/758 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "758" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/757 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "757" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/756 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "756" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/755 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "755" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/754 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "754" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/744 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "744" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/742 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "742" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/741 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "741" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/739 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "739" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/738 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "738" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/737 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "737" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/736 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "736" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/735 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "735" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/729 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "729" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/728 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "728" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/726 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "726" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/725 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "725" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/724 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "724" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/723 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "723" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/720 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "720" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/719 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "719" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/718 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "718" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/713 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "713" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/710 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "710" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/707 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "707" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/706 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "706" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/705 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "705" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/700 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "700" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/698 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "698" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/678 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "678" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/674 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "674" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/673 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "673" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/672 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "672" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/670 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "670" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/669 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "669" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/668 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "668" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/666 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "666" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/665 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "665" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/662 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "662" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/661 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "661" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/657 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "657" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/656 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "656" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/655 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "655" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/654 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "654" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/652 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "652" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/650 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "650" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/648 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "648" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/647 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "647" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/645 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "645" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/644 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "644" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/639 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "639" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/637 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "637" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/633 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "633" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/630 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "630" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/629 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "629" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/628 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "628" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/626 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "626" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/624 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "624" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/621 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "621" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/620 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "620" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/619 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "619" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/618 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "618" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/616 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "616" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/615 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "615" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/614 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "614" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/613 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "613" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/612 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "612" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/603 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "603" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/602 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "602" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/601 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "601" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/599 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "599" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/598 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "598" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/589 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "589" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/588 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "588" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/587 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "587" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/586 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "586" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/584 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "584" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/583 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "583" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/582 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "582" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/581 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "581" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/579 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "579" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/577 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "577" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/575 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "575" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/574 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "574" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/573 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "573" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/572 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "572" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/571 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "571" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/570 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "570" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/569 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "569" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/567 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "567" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/562 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "562" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/559 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "559" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/557 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "557" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/555 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "555" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/554 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "554" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/553 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "553" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/552 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "552" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/551 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "551" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/548 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "548" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/547 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "547" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/545 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "545" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/540 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "540" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/538 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "538" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/536 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "536" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/534 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "534" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/533 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "533" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/532 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "532" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/527 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "527" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/525 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "525" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/523 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "523" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/522 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "522" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/521 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "521" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/520 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "520" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/519 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "519" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/515 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "515" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/514 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "514" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/504 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "504" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/503 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "503" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/502 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "502" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/501 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "501" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/499 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "499" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/498 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "498" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/497 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "497" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/496 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "496" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/495 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "495" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/494 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "494" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/490 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "490" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/489 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "489" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/488 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "488" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/487 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "487" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/486 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "486" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/485 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "485" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/484 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "484" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/483 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "483" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/482 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "482" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/481 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "481" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/480 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "480" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/477 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "477" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/476 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "476" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/475 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "475" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/473 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "473" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/472 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "472" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/471 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "471" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/470 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "470" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/469 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "469" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/468 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "468" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/467 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "467" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/465 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "465" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/464 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "464" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/463 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "463" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/462 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "462" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/460 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "460" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/459 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "459" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/450 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "450" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/449 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "449" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/448 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "448" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/447 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "447" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/446 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "446" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/445 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "445" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/444 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "444" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/443 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "443" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/442 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "442" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/441 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "441" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/440 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "440" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/439 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "439" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/438 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "438" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/437 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "437" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/436 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "436" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/435 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "435" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/431 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "431" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/427 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "427" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/426 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "426" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/425 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "425" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/423 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "423" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/422 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "422" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/421 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "421" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/420 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "420" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/419 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "419" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/418 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "418" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/417 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "417" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/415 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "415" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/414 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "414" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/413 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "413" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/411 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "411" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/410 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "410" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/409 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "409" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/408 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "408" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/407 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "407" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/403 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "403" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/398 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "398" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/397 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "397" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/392 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "392" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/391 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "391" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/389 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "389" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/388 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "388" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/387 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "387" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/386 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "386" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/377 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "377" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/375 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "375" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/372 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "372" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/366 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "366" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/364 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "364" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/363 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "363" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/362 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "362" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/361 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "361" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/359 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "359" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/358 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "358" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/357 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "357" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/356 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "356" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/355 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "355" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/353 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "353" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/351 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "351" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/348 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "348" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/344 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "344" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/343 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "343" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/342 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "342" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/341 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "341" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/340 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "340" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/338 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "338" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/336 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "336" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/329 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "329" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/328 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "328" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/326 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "326" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/323 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "323" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/322 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "322" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/321 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "321" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/320 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "320" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/319 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "319" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/315 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "315" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/314 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "314" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/313 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "313" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/311 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "311" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/308 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "308" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/307 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "307" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/303 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "303" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/302 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "302" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/301 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "301" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/291 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "291" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/290 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "290" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/287 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "287" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/285 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "285" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/282 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "282" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/281 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "281" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/279 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "279" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/276 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "276" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/274 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "274" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/273 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "273" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/271 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "271" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/270 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "270" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/269 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "269" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/266 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "266" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/263 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "263" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/258 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "258" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/257 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "257" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/255 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "255" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/253 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "253" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/252 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "252" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/250 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "250" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/249 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "249" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/248 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "248" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/247 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "247" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/246 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "246" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/245 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "245" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/243 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "243" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/240 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "240" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/238 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "238" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/237 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "237" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/236 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "236" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/226 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "226" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/224 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "224" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/223 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "223" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/221 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "221" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/220 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "220" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/219 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "219" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/216 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "216" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/215 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "215" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/214 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "214" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/213 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "213" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/212 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "212" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/210 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "210" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/209 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "209" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/206 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "206" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/205 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "205" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/202 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "202" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/201 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "201" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/200 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "200" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/198 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "198" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/197 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "197" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/196 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "196" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/195 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "195" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/194 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "194" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/193 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "193" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/192 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "192" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/191 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "191" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/190 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "190" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/189 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "189" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/188 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "188" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/184 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "184" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/183 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "183" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/182 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "182" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/181 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "181" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/177 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "177" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/176 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "176" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/173 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "173" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/172 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "172" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/171 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "171" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/170 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "170" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/169 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "169" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/167 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "167" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/166 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "166" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/165 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "165" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/164 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "164" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/163 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "163" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/162 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "162" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/160 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "160" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/159 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "159" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/158 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "158" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/157 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "157" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/156 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "156" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/155 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "155" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/154 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "154" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/153 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "153" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/152 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "152" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/151 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "151" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/150 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "150" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/149 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "149" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/148 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "148" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/146 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "146" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/145 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "145" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/143 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "143" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/138 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "138" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/137 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "137" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/136 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "136" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/132 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "132" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/131 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "131" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/130 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "130" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/129 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "129" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/128 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "128" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/127 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "127" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/126 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "126" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/124 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "124" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/123 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "123" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/122 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "122" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/121 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "121" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/120 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "120" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/118 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "118" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/117 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "117" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/115 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "115" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/114 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "114" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/113 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "113" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/112 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "112" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/111 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "111" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/110 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "110" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/109 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "109" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/106 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "106" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/103 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "103" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/099 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "099" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/040 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "040" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/018 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "018" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/016 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "016" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/013 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "013" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/009 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "009" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/007 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "007" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/006 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 ;
+		salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "006" ;
+		a salt:SalesGroup .
+	salt:org\/SalesGroup\/003 salt:assignedToSalesOffice salt:org\/SalesOffice\/0010 .
+	salt:org\/SalesOffice\/0010 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "0010" ;
+		a salt:SalesOffice .
+	salt:org\/SalesGroup\/003 salt:sourceDocument "data/salt.duckdb table flat_items split 'train'" ;
+		salt:provenance "derived-from-data" ;
+		salt:code "003" ;
+		a salt:SalesGroup .
+}

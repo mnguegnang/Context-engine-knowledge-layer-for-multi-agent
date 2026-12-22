@@ -1,0 +1,80 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix salt: <http://example.org/salt/> .
+salt:axioms a owl:Ontology ;
+	owl:imports salt:direct .
+salt:hasItem a owl:ObjectProperty ;
+	rdfs:label "has item" ;
+	rdfs:domain salt:I_SalesDocument ;
+	rdfs:range salt:I_SalesDocumentItem ;
+	owl:inverseOf salt:I_SalesDocumentItem\#ref-SALESDOCUMENT ;
+	salt:provenance "sap-primary" ;
+	salt:sourceDocument "Klein et al. (2025), SALT: Sales Autocompletion Linked Business Tables Dataset, Figure 1" ;
+	salt:sourcePage 2 ;
+	salt:sourceUrl <https://arxiv.org/abs/2501.03413> .
+salt:I_SalesDocumentItem\#ref-SALESDOCUMENT a owl:FunctionalProperty .
+salt:I_SalesDocument\#SALESOFFICE a owl:FunctionalProperty .
+salt:I_SalesDocument\#SALESGROUP a owl:FunctionalProperty .
+salt:I_SalesDocument\#CUSTOMERPAYMENTTERMS a owl:FunctionalProperty .
+salt:I_SalesDocument\#SHIPPINGCONDITION a owl:FunctionalProperty .
+salt:I_SalesDocument\#INCOTERMSCLASSIFICATION a owl:FunctionalProperty .
+salt:I_SalesDocumentItem\#PLANT a owl:FunctionalProperty .
+salt:I_SalesDocumentItem\#SHIPPINGPOINT a owl:FunctionalProperty .
+salt:I_SalesDocumentItem\#INCOTERMSCLASSIFICATION a owl:FunctionalProperty .
+salt:OrganizationalUnit a owl:Class .
+salt:SalesOrganization a owl:Class ;
+	rdfs:subClassOf salt:OrganizationalUnit ;
+	rdfs:label "Sales organization" ;
+	salt:provenance "sap-primary" ;
+	salt:sourceDocument "SAP Library 4.70, SAP Retail, Organizational Structure: Sales Area, Definition" ;
+	salt:sourceUrl <https://help.sap.com/saphelp_470/helpdata/EN/12/08423e470311d1894a0000e8323352/content.htm> .
+salt:SalesArea a owl:Class ;
+	rdfs:subClassOf salt:OrganizationalUnit ;
+	rdfs:label "Sales area" ;
+	salt:provenance "sap-primary" ;
+	salt:sourceDocument "SAP Library 4.70, SAP Retail, Organizational Structure: Sales Area, Definition" ;
+	salt:sourceUrl <https://help.sap.com/saphelp_470/helpdata/EN/12/08423e470311d1894a0000e8323352/content.htm> .
+salt:SalesOffice a owl:Class ;
+	rdfs:subClassOf salt:OrganizationalUnit ;
+	rdfs:label "Sales office" ;
+	salt:provenance "sap-primary" ;
+	salt:sourceDocument "SAP Library 4.70, SD-BF, Internal Organization in Business Development and Sales, Use" ;
+	salt:sourceUrl <https://help.sap.com/saphelp_470/helpdata/en/dd/5635a2aea111d199b60000e8a5bd28/content.htm> .
+salt:SalesGroup a owl:Class ;
+	rdfs:subClassOf salt:OrganizationalUnit ;
+	rdfs:label "Sales group" ;
+	salt:provenance "sap-primary" ;
+	salt:sourceDocument "SAP Library 4.70, SD-BF, Internal Organization in Business Development and Sales, Use" ;
+	salt:sourceUrl <https://help.sap.com/saphelp_470/helpdata/en/dd/5635a2aea111d199b60000e8a5bd28/content.htm> .
+salt:code a owl:DatatypeProperty , owl:FunctionalProperty ;
+	rdfs:range xsd:string .
+salt:withinOrgUnit a owl:ObjectProperty , owl:TransitiveProperty ;
+	rdfs:domain salt:OrganizationalUnit ;
+	rdfs:range salt:OrganizationalUnit .
+salt:assignedToSalesOffice a owl:ObjectProperty ;
+	rdfs:subPropertyOf salt:withinOrgUnit ;
+	rdfs:domain salt:SalesGroup ;
+	rdfs:range salt:SalesOffice ;
+	salt:provenance "sap-primary" ;
+	salt:sourceDocument "SAP Library 4.6C, Sales Definition, Maintain sales group, check list" ;
+	salt:sourceUrl <https://help.sap.com/saphelp_46c/helpdata/en/7e/e364b20437d1118b3f0060b03ca329/content.htm> .
+salt:assignedToSalesArea a owl:ObjectProperty ;
+	rdfs:subPropertyOf salt:withinOrgUnit ;
+	rdfs:domain salt:SalesOffice ;
+	rdfs:range salt:SalesArea ;
+	salt:provenance "sap-primary" ;
+	salt:sourceDocument "SAP Library 4.70, SD-BF, Internal Organization in Business Development and Sales, Integration" ;
+	salt:sourceUrl <https://help.sap.com/saphelp_470/helpdata/en/dd/5635a2aea111d199b60000e8a5bd28/content.htm> .
+salt:ofSalesOrganization a owl:ObjectProperty ;
+	rdfs:subPropertyOf salt:withinOrgUnit ;
+	rdfs:domain salt:SalesArea ;
+	rdfs:range salt:SalesOrganization ;
+	salt:provenance "sap-primary" ;
+	salt:sourceDocument "SAP Library 4.70, SAP Retail, Organizational Structure: Sales Area, Definition" ;
+	salt:sourceUrl <https://help.sap.com/saphelp_470/helpdata/EN/12/08423e470311d1894a0000e8323352/content.htm> .
+salt:SalesArea rdfs:subClassOf _:SalesArea_ofSalesOrganization .
+_:SalesArea_ofSalesOrganization a owl:Restriction ;
+	owl:onProperty salt:ofSalesOrganization ;
+	owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+	owl:onClass salt:SalesOrganization .

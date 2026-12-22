@@ -256,11 +256,127 @@ class ObkgConfig(_Frozen):
         return self
 
 
+class OrgColumnsConfig(_Frozen):
+    """Flat-table columns that hold the organisational unit codes (adjudication C13b)."""
+
+    sales_group: ColumnName
+    sales_office: ColumnName
+    sales_organization: ColumnName
+    distribution_channel: ColumnName
+    division: ColumnName
+
+
+class OrgUnitsConfig(_Frozen):
+    """Organisational units as nodes, edges derived from the training split (STAGE 2.4.3, C13b)."""
+
+    output: Path
+    table: Annotated[str, StringConstraints(pattern=r"^[a-z][a-z0-9_]*$")]
+    split: Literal["train"]  # C11: training split only; any other value is a validation error
+    iri_segment: Annotated[str, StringConstraints(pattern=r"^[a-z][a-z0-9-]*/$")]
+    columns: OrgColumnsConfig
+
+
+class AxiomsConfig(_Frozen):
+    """Where the STAGE 2.4.3 axiom rules are read from and the axiom file is written to."""
+
+    rules_file: Path
+    output: Path
+
+
+LocalName = Annotated[str, StringConstraints(pattern=r"^[A-Za-z][A-Za-z0-9_]*$")]
+
+
+class AxiomSource(_Frozen):
+    """1 document a sourced axiom cites (blueprint 2.4.2b: tier plus source)."""
+
+    document: str = Field(min_length=1)
+    page: int | None = Field(default=None, gt=0)
+    url: Annotated[str, StringConstraints(pattern=r"^https://\S+$")]
+
+
+class PropertyRef(_Frozen):
+    """A direct-mapping property: a column (datatype) or a foreign key (object), never both."""
+
+    relation: LocalName
+    column: ColumnName | None = None
+    reference: tuple[ColumnName, ...] | None = None
+
+    @model_validator(mode="after")
+    def _exactly_one_kind(self) -> PropertyRef:
+        if (self.column is None) == (self.reference is None):
+            raise ValueError(f"{self.relation}: give exactly 1 of column or reference")
+        return self
+
+
+class HasItemRule(_Frozen):
+    name: LocalName
+    label: str
+    domain: LocalName
+    range: LocalName
+    inverse_of: PropertyRef
+    source: str
+
+
+class OrgClassRule(_Frozen):
+    label: str
+    source: str
+
+
+class OrgEdgeRule(_Frozen):
+    domain: LocalName
+    range: LocalName
+    source: str
+
+
+class RestrictionRule(_Frozen):
+    on_class_of: LocalName
+    property: LocalName
+    cardinality: int = Field(ge=0)
+    filler: LocalName
+
+
+class AxiomRules(_Frozen):
+    """Contents of ``config/axioms.yaml`` (STAGE 2.4.3, adjudication parts 1 and 2)."""
+
+    tier: Literal["sap-primary"]
+    ontology: LocalName
+    imports: LocalName
+    sources: dict[str, AxiomSource] = Field(min_length=1)
+    has_item: HasItemRule
+    functional: tuple[PropertyRef, ...]
+    org_root: LocalName
+    code_property: LocalName
+    containment: LocalName
+    org_classes: dict[LocalName, OrgClassRule]
+    org_edges: dict[LocalName, OrgEdgeRule]
+    restriction: RestrictionRule
+
+    @model_validator(mode="after")
+    def _references_resolve(self) -> AxiomRules:
+        cited = [self.has_item.source]
+        cited += [c.source for c in self.org_classes.values()]
+        cited += [e.source for e in self.org_edges.values()]
+        unknown = sorted(set(cited) - set(self.sources))
+        if unknown:
+            raise ValueError(f"unknown sources: {unknown}")
+        classes = set(self.org_classes)
+        ends = {x for e in self.org_edges.values() for x in (e.domain, e.range)}
+        r = self.restriction
+        ends |= {r.on_class_of, r.filler}
+        if not ends <= classes:
+            raise ValueError(f"unknown organisational classes: {sorted(ends - classes)}")
+        if r.property not in self.org_edges:
+            raise ValueError(f"restriction property {r.property!r} is not an org edge")
+        return self
+
+
 class AppConfig(_Frozen):
     paths: PathsConfig
     dataset: DatasetConfig
     ontology: OntologyConfig
     obkg: ObkgConfig
+    orgunits: OrgUnitsConfig
+    axioms: AxiomsConfig
     evaluation: EvaluationConfig
     budget: BudgetConfig
 

@@ -11,7 +11,6 @@ data/raw/
 data/*.duckdb
 data/*.duckdb.wal
 data/pseudonym_map*
-learning/
 *.aux
 *.log
 *.out
@@ -22,8 +21,5 @@ Papers/
 *.bbl
 *.fls
 *.fdb_latexmk
-.claude/
-
-Scientific-writing-guide-anti-AI-text.md
 data/rdf/
 data/oxigraph/

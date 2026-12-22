@@ -132,6 +132,25 @@ obkg:
     convention-based: urn:salt:convention-based
     derived-from-data: urn:salt:derived-from-data   # C9: field kind measured on the training split
 
+orgunits:
+  # STAGE 2.4.3, adjudication C13b (blueprint "2.4.3 ADJUDICATION"): organisational units become nodes;
+  # group -> office and office -> sales area edges are the distinct pairs seen in the training split.
+  output: ontology/salt_orgunits.trig   # TriG; all facts in obkg.provenance_graphs.derived-from-data
+  table: flat_items
+  split: train                          # C11: training split only (the config model refuses others)
+  iri_segment: org/                     # <base_iri>org/<Class>/<code>; the class segment is required
+  columns:
+    sales_group: SALESGROUP
+    sales_office: SALESOFFICE
+    sales_organization: SALESORGANIZATION
+    distribution_channel: DISTRIBUTIONCHANNEL
+    division: ORGANIZATIONDIVISION
+
+axioms:
+  # STAGE 2.4.3 OWL axioms; content fixed by the blueprint "2.4.3 ADJUDICATION" (Q-B, 78 triples).
+  rules_file: config/axioms.yaml
+  output: ontology/salt_axioms.ttl      # Turtle; every sourced subject is sap-primary
+
 evaluation:
   target_fields:
     - SALESGROUP

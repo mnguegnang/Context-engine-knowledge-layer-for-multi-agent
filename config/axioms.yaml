@@ -1,0 +1,68 @@
+# Rules for scripts/build_axioms.py (blueprint STAGE 2.4.3; "2.4.3 ADJUDICATION" parts 1 and 2,
+# binding content in Q-B). Every sourced claim names its document and URL; the code only applies it.
+# All SAP pages were read by the coder on 2026-10-08 (S1, S3, S4, S6 verbatim; see Project_Notes.md).
+tier: sap-primary
+ontology: axioms            # salt:axioms a owl:Ontology
+imports: direct             # owl:imports salt:direct (ontology/salt_direct.ttl)
+
+sources:
+  klein_figure_1:
+    document: "Klein et al. (2025), SALT: Sales Autocompletion Linked Business Tables Dataset, Figure 1"
+    page: 2
+    url: https://arxiv.org/abs/2501.03413
+  sap_sales_area_definition:   # S6
+    document: "SAP Library 4.70, SAP Retail, Organizational Structure: Sales Area, Definition"
+    url: https://help.sap.com/saphelp_470/helpdata/EN/12/08423e470311d1894a0000e8323352/content.htm
+  sap_sd_internal_org_use:     # S4, section Use
+    document: "SAP Library 4.70, SD-BF, Internal Organization in Business Development and Sales, Use"
+    url: https://help.sap.com/saphelp_470/helpdata/en/dd/5635a2aea111d199b60000e8a5bd28/content.htm
+  sap_sd_internal_org_integration:   # S4, section Integration
+    document: "SAP Library 4.70, SD-BF, Internal Organization in Business Development and Sales, Integration"
+    url: https://help.sap.com/saphelp_470/helpdata/en/dd/5635a2aea111d199b60000e8a5bd28/content.htm
+  sap_maintain_sales_group:    # S1
+    document: "SAP Library 4.6C, Sales Definition, Maintain sales group, check list"
+    url: https://help.sap.com/saphelp_46c/helpdata/en/7e/e364b20437d1118b3f0060b03ca329/content.htm
+
+# C12: the inverse of the direct-mapping item -> header link. Never materialised (query with ^path).
+has_item:
+  name: hasItem
+  label: has item
+  domain: I_SalesDocument
+  range: I_SalesDocumentItem
+  inverse_of: {relation: I_SalesDocumentItem, reference: [SALESDOCUMENT]}
+  source: klein_figure_1
+
+# Q5: "at most 1 value", never "required". The 8 SALT targets plus the item -> header link.
+functional:
+  - {relation: I_SalesDocumentItem, reference: [SALESDOCUMENT]}
+  - {relation: I_SalesDocument, column: SALESOFFICE}
+  - {relation: I_SalesDocument, column: SALESGROUP}
+  - {relation: I_SalesDocument, column: CUSTOMERPAYMENTTERMS}
+  - {relation: I_SalesDocument, column: SHIPPINGCONDITION}
+  - {relation: I_SalesDocument, column: INCOTERMSCLASSIFICATION}
+  - {relation: I_SalesDocumentItem, column: PLANT}
+  - {relation: I_SalesDocumentItem, column: SHIPPINGPOINT}
+  - {relation: I_SalesDocumentItem, column: INCOTERMSCLASSIFICATION}
+
+# C13b: organisational units. The root class, the code property and the transitive property are
+# project vocabulary: no source, no tier (Q-B).
+org_root: OrganizationalUnit
+code_property: code
+containment: withinOrgUnit
+org_classes:
+  SalesOrganization: {label: Sales organization, source: sap_sales_area_definition}
+  SalesArea: {label: Sales area, source: sap_sales_area_definition}
+  SalesOffice: {label: Sales office, source: sap_sd_internal_org_use}
+  SalesGroup: {label: Sales group, source: sap_sd_internal_org_use}
+# Simple sub-properties of the containment property; they carry the edges of salt_orgunits.trig.
+org_edges:
+  assignedToSalesOffice: {domain: SalesGroup, range: SalesOffice, source: sap_maintain_sales_group}
+  assignedToSalesArea: {domain: SalesOffice, range: SalesArea, source: sap_sd_internal_org_integration}
+  ofSalesOrganization: {domain: SalesArea, range: SalesOrganization, source: sap_sales_area_definition}
+
+# The 1 cardinality restriction (C13b, definitional): every sales area has exactly 1 organisation.
+restriction:
+  on_class_of: SalesArea          # the class that is restricted
+  property: ofSalesOrganization   # must be simple (OWL 2 Structural Specification, Section 11.2)
+  cardinality: 1
+  filler: SalesOrganization       # owl:onClass
